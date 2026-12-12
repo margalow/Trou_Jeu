@@ -23,3 +23,4 @@ MonoBehaviour:
   minimum: 5
   maximum: 80
   vitesse: 1
+  spawnCenter: {x: 0.2, y: 0.2}

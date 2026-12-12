@@ -18,12 +18,18 @@ public class FactionManager : MonoBehaviour
     [FormerlySerializedAs("retour")]
     [SerializeField] float returnRate = 0.05f; // pull back toward the target
 
+    [Header("Spawn")]
+    [SerializeField] float spread = 0.3f;        // std deviation around the faction center, fraction of the area, when balanced
+    [Min(0f)]
+    [SerializeField] float concentration = 4f;   // how fast the spawn tightens as populations drift apart
+
     // The player code subscribes here to apply the effects
     public event Action<FactionData> Consumed;
 
     readonly Dictionary<FactionData, List<Entity>> alive = new();
     readonly Dictionary<FactionData, float> remainders = new();
     float timer;
+    float imbalance; // mean distance of the population ratios to 1, set by Balance()
 
     // Respawn speed: other scripts can read and change it at runtime
     public float ReturnRate
@@ -67,6 +73,12 @@ public class FactionManager : MonoBehaviour
         // Compute all variations before applying any of them
         var variations = new Dictionary<FactionData, float>();
 
+        float gap = 0f;
+        int count = 0;
+        foreach (var f in factions)
+            if (f != null) { gap += Mathf.Abs(1f - Ratio(f)); count++; }
+        imbalance = count > 0 ? gap / count : 0f;
+
         foreach (var f in factions)
         {
             if (f == null) continue;
@@ -95,14 +107,23 @@ public class FactionManager : MonoBehaviour
 
     void Spawn(FactionData f)
     {
-        var position = new Vector2(
-            UnityEngine.Random.Range(area.xMin, area.xMax),
-            UnityEngine.Random.Range(area.yMin, area.yMax));
-
-        var e = Instantiate(prefab, position, Quaternion.identity, transform);
+        var e = Instantiate(prefab, SpawnPosition(f), Quaternion.identity, transform);
         e.Init(f, area);
         alive[f].Add(e);
     }
+
+    Vector2 SpawnPosition(FactionData f)
+    {
+        float s = spread / (1f + concentration * imbalance);
+        float x = area.xMin + (f.spawnCenter.x + Gauss() * s) * area.width;
+        float y = area.yMin + (f.spawnCenter.y + Gauss() * s) * area.height;
+        // shortcut: clamp piles entities on the edge, resample if it shows
+        return new Vector2(Mathf.Clamp(x, area.xMin, area.xMax), Mathf.Clamp(y, area.yMin, area.yMax));
+    }
+
+    // Box-Muller: Unity has no gaussian random
+    static float Gauss() =>
+        Mathf.Sqrt(-2f * Mathf.Log(1f - UnityEngine.Random.value)) * Mathf.Cos(2f * Mathf.PI * UnityEngine.Random.value);
 
     void RemoveLast(FactionData f)
     {
