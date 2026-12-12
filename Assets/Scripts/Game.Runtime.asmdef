@@ -2,8 +2,7 @@
     "name": "Game.Runtime",
     "rootNamespace": "",
     "references": [
-        "Unity.InputSystem",
-        "UnityEngine.UI"
+        "Unity.InputSystem"
     ],
     "autoReferenced": true
 }
