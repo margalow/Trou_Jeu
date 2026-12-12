@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3162358265595923589}
   - component: {fileID: 8814348794570538981}
   m_Layer: 0
-  m_Name: Bacteria
+  m_Name: Player_Bacteria
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
