@@ -53,7 +53,7 @@ public class FactionManager : MonoBehaviour
             if (f == null) { Debug.Log("  - Faction NULL"); continue; }
             alive[f] = new List<Entity>();
             remainders[f] = 0f;
-            for (int i = 0; i < f.target; i++) Spawn(f);
+            for (int i = 0; i < f.startPopulation; i++) Spawn(f);
             Debug.Log($"  - Faction {f.name} initialized: {alive[f].Count} entities created");
         }
     }
