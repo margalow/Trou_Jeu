@@ -16,6 +16,8 @@ public class FactionManager : MonoBehaviour
     [SerializeField] float reactivity = 0.1f;  // weight of the food chain
     [FormerlySerializedAs("retour")]
     [SerializeField] float returnRate = 0.05f; // pull back toward the target
+    [Min(0f)]
+    [SerializeField] float slowdown = 2f;      // respawn is divided by 1 + slowdown * imbalance
 
     [Header("Spawn")]
     [SerializeField] float spread = 0.3f;        // std deviation around the faction center, fraction of the area, when balanced
@@ -36,6 +38,13 @@ public class FactionManager : MonoBehaviour
         get => returnRate;
         set => returnRate = Mathf.Max(0f, value);
 
+    }
+
+    // Disparity penalty on respawn: other scripts can read and change it at runtime
+    public float Slowdown
+    {
+        get => slowdown;
+        set => slowdown = Mathf.Max(0f, value);
     }
 
     void Awake()
@@ -95,6 +104,7 @@ public class FactionManager : MonoBehaviour
                 if (other != null && other.prey == f) predatorRatio = Ratio(other);
 
             float rate = reactivity * (preyRatio - predatorRatio) + returnRate * (1f - Ratio(f));
+            if (rate > 0f) rate /= 1f + slowdown * imbalance; // disparity slows respawn, not removal
             variations[f] = rate * f.target;
         }
 
