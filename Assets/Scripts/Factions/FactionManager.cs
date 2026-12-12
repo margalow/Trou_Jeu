@@ -16,6 +16,8 @@ public class FactionManager : MonoBehaviour
     [SerializeField] float reactivity = 0.1f;  // weight of the food chain
     [FormerlySerializedAs("retour")]
     [SerializeField] float returnRate = 0.05f; // pull back toward the target
+    [Min(0f)]
+    [SerializeField] float slowdown = 2f;      // respawn is divided by 1 + slowdown * imbalance
 
     [Header("Spawn")]
     [SerializeField] float spread = 0.3f;        // std deviation around the faction center, fraction of the area, when balanced
@@ -38,6 +40,13 @@ public class FactionManager : MonoBehaviour
 
     }
 
+    // Disparity penalty on respawn: other scripts can read and change it at runtime
+    public float Slowdown
+    {
+        get => slowdown;
+        set => slowdown = Mathf.Max(0f, value);
+    }
+
     void Awake()
     {
         // Fallback so existing scenes keep working without manual setup
@@ -53,7 +62,7 @@ public class FactionManager : MonoBehaviour
             if (f == null) { Debug.Log("  - Faction NULL"); continue; }
             alive[f] = new List<Entity>();
             remainders[f] = 0f;
-            for (int i = 0; i < f.target; i++) Spawn(f);
+            for (int i = 0; i < f.startPopulation; i++) Spawn(f);
             Debug.Log($"  - Faction {f.name} initialized: {alive[f].Count} entities created");
         }
     }
@@ -95,6 +104,7 @@ public class FactionManager : MonoBehaviour
                 if (other != null && other.prey == f) predatorRatio = Ratio(other);
 
             float rate = reactivity * (preyRatio - predatorRatio) + returnRate * (1f - Ratio(f));
+            if (rate > 0f) rate /= 1f + slowdown * imbalance; // disparity slows respawn, not removal
             variations[f] = rate * f.target;
         }
 
@@ -122,11 +132,23 @@ public class FactionManager : MonoBehaviour
     Vector2 SpawnPosition(FactionData f)
     {
         float s = spread / (1f + concentration * imbalance);
-        var relative = f.spawnCenter + new Vector2(Gauss(), Gauss()) * s;
-        // shortcut: clamp piles entities on the edge, resample if it shows
-        relative.x = Mathf.Clamp01(relative.x);
-        relative.y = Mathf.Clamp01(relative.y);
-        return world.PointAt(relative);
+        var members = alive[f];
+
+        // Anchor on a random living member: a zone with 2 members is picked twice as often as a zone with 1.
+        // With no member left, fall back to the fixed spawn center.
+        Vector2 anchor;
+        if (members.Count > 0)
+            anchor = members[UnityEngine.Random.Range(0, members.Count)].transform.position;
+        else
+            anchor = world.PointAt(f.spawnCenter);
+
+        // The spread is a fraction of the area: convert it to world units
+        Vector2 size = world.PointAt(Vector2.one) - world.PointAt(Vector2.zero);
+        var point = anchor + new Vector2(Gauss() * size.x, Gauss() * size.y) * s;
+
+        // Let the world keep the point inside (same as for moving entities)
+        var unusedDirection = Vector2.zero;
+        return world.Constrain(point, ref unusedDirection);
     }
 
     // Box-Muller: Unity has no gaussian random

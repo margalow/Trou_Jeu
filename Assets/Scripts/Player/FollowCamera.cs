@@ -14,13 +14,15 @@ public class FollowCamera : MonoBehaviour
     void Awake()
     {
         cam = GetComponent<Camera>();
-        if (target == null) target = FindAnyObjectByType<PlayerBacteria>()?.transform;
         if (world == null) world = FindAnyObjectByType<World>();
     }
 
     // LateUpdate: the player has already moved this frame
     void LateUpdate()
     {
+        // The player starts disabled (see GameStarter): FindAnyObjectByType ignores inactive objects,
+        // so keep looking until it is enabled.
+        if (target == null) target = FindAnyObjectByType<PlayerBacteria>()?.transform;
         if (target == null) return;
 
         var goal = new Vector3(target.position.x, target.position.y, transform.position.z);

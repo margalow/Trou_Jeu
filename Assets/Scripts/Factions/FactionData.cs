@@ -17,6 +17,7 @@ public class FactionData : ScriptableObject
     [Header("Population")]
     [FormerlySerializedAs("proie")] public FactionData prey;      // the faction this one eats
     [FormerlySerializedAs("cible")] [Min(1)] public int target = 30;
+    [Min(0)] public int startPopulation = 20; // entities spawned at Start, before Balance() moves toward target
     [Min(0)] public int minimum = 5;
     [Min(1)] public int maximum = 80;
     [FormerlySerializedAs("vitesse")] public float speed = 1f;
