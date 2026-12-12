@@ -25,6 +25,13 @@ public class FactionManager : MonoBehaviour
     readonly Dictionary<FactionData, float> remainders = new();
     float timer;
 
+    // Respawn speed: other scripts can read and change it at runtime
+    public float ReturnRate
+    {
+        get => returnRate;
+        set => returnRate = Mathf.Max(0f, value);
+    }
+
     void Start()
     {
         Debug.Log($"FactionManager.Start(): {factions.Length} factions assigned");
