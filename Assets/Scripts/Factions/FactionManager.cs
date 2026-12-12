@@ -108,7 +108,9 @@ public class FactionManager : MonoBehaviour
             // Predation is already handled by Consume(). An empty faction stays empty (extinction).
             // The room is sized so that the equilibrium population is exactly f.target.
             float n = alive[f].Count;
-            float room = f.target / Mathf.Max(1f - deathRate / Mathf.Max(birthRate, 0.0001f), 0.01f);
+            float birth = birthRate * f.birthMultiplier;
+            float death = deathRate * f.deathMultiplier;
+            float room = f.target / Mathf.Max(1f - death / Mathf.Max(birth, 0.0001f), 0.01f);
             float density = Mathf.Max(0f, 1f - n / room);
 
             // Births are decided per island (before any removal, entities are still alive).
@@ -118,7 +120,7 @@ public class FactionManager : MonoBehaviour
             foreach (var c in clusters)
             {
                 if (c.Count < 2) continue;
-                float expected = birthRate * c.Count * density;
+                float expected = birth * c.Count * density;
                 int births = (int)expected;
                 if (UnityEngine.Random.value < expected - births) births++; // fraction = chance of one more
                 for (int i = 0; i < births; i++)
@@ -126,7 +128,7 @@ public class FactionManager : MonoBehaviour
             }
 
             // Natural deaths, proportional to the population (the fractional part is kept for the next tick)
-            remainders[f] += deathRate * n;
+            remainders[f] += death * n;
             int deaths = (int)remainders[f];
             remainders[f] -= deaths;
             int removed = 0;

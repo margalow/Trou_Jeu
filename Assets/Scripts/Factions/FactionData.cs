@@ -10,9 +10,15 @@ public class FactionData : ScriptableObject
     [FormerlySerializedAs("son")] public AudioClip sound;
 
     [Header("Effects on the player")]
-    [FormerlySerializedAs("energie")] public float energy = 10f;
+    [FormerlySerializedAs("energie")] public float energy = 1f; // how much one eaten entity counts toward the hunger quota
     [FormerlySerializedAs("masse")] public float mass = 1f;
     [FormerlySerializedAs("bonusVitesse")] public float speedBonus = 0f;
+
+    [Header("Renewal")]
+    [Tooltip("Multiplies the manager's birth rate for this faction (below 1 = slower to renew)")]
+    [Min(0f)] public float birthMultiplier = 1f;
+    [Tooltip("Multiplies the manager's death rate for this faction")]
+    [Min(0f)] public float deathMultiplier = 1f;
 
     [Header("Population")]
     [FormerlySerializedAs("proie")] public FactionData prey;      // the faction this one eats

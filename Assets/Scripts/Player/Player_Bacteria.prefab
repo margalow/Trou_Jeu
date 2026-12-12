@@ -144,7 +144,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBacteria
   factionManager: {fileID: 0}
   timeBeforeGameOver: 5
-  growthStep: 0.01
+  growthStep: 0.05
   consumptionsPerGrowth: 1
 --- !u!1001 &8312818667221591542
 PrefabInstance:

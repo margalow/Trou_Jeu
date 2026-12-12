@@ -15,7 +15,7 @@ MonoBehaviour:
   color: {r: 1, g: 1, b: 0, a: 1}
   shape: {fileID: -2413806693520163455, guid: d579d717bb824d4f5b5dd65519b8112a, type: 3}
   sound: {fileID: 0}
-  energy: 10
+  energy: 2
   mass: 1
   speedBonus: 0
   prey: {fileID: 0}

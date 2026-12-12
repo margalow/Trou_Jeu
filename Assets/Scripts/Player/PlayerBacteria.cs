@@ -35,12 +35,12 @@ public class PlayerBacteria : MonoBehaviour
     int consumedCount;
 
     public int CurrentQuota { get; private set; }
-    public int EatenThisCycle { get; private set; }
+    public float EatenThisCycle { get; private set; } // sum of the energy of what was eaten this cycle
     public float TimeLeft { get; private set; }
     public int CycleCount { get; private set; }
 
     /// <summary>(eaten, quota) - for the UI</summary>
-    public event Action<int, int> OnEaten;
+    public event Action<float, int> OnEaten;
     /// <summary>A new cycle started (cycle number, quota) - for the UI</summary>
     public event Action<int, int> OnCycleStarted;
 
@@ -83,7 +83,7 @@ public class PlayerBacteria : MonoBehaviour
 
     void OnConsume(FactionData faction)
     {
-        EatenThisCycle++;
+        EatenThisCycle += faction.energy; // a rare faction can count for more than one entity
         consumedCount++;
         if (consumedCount % Mathf.Max(1, consumptionsPerGrowth) == 0)
             transform.localScale += new Vector3(growthStep, growthStep, 0f);
