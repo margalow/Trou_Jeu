@@ -1,0 +1,48 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+[RequireComponent(typeof(Rigidbody2D))]
+public class BacteriaMovement : MonoBehaviour
+{
+    [SerializeField] private float maxSpeed = 8f;
+    [SerializeField] private float maxSpeedDistance = 5f;
+    [SerializeField] private float deadZone = 0.1f;
+
+    private Rigidbody2D body;
+    private Camera mainCamera;
+    private Vector2 target;
+
+    private void Awake()
+    {
+        body = GetComponent<Rigidbody2D>();
+        mainCamera = Camera.main;
+        target = body.position;
+    }
+
+    private void Update()
+    {
+        if (Mouse.current == null)
+            return;
+
+        target = mainCamera.ScreenToWorldPoint(
+            Mouse.current.position.ReadValue()
+        );
+    }
+
+    private void FixedUpdate()
+    {
+        Vector2 offset = target - body.position;
+        float distance = offset.magnitude;
+
+        if (distance <= deadZone)
+        {
+            body.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        float speed = maxSpeed *
+            Mathf.Clamp01(distance / maxSpeedDistance);
+
+        body.linearVelocity = offset.normalized * speed;
+    }
+}
