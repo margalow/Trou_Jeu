@@ -1,5 +1,0 @@
-/* Vertex-list selection keeps the focused highlight color even while the list is unfocused.
-   The selected row usually echoes a scene-view vertex grab, so the Scene view holds window focus and the stock unfocused grey reads as barely selected. */
-.unity-collection-view__item--selected {
-    background-color: var(--unity-colors-highlight-background);
-}

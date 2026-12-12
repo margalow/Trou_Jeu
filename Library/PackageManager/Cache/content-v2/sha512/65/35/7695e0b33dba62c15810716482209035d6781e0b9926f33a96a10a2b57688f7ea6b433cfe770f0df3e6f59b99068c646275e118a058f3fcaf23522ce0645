@@ -1,1 +1,0 @@
-{"status":"Valid","reason":"Signature is ok","isLegacy":false,"attestation":{"version":1,"format":"archive","integrity":"sha256-KYn4bFMcPRQfCsAd5f7CkvbncFoi665dxWFxuVOz4/I=","packageName":"com.unity.2d.physics","packageVersion":"1.2.0","publishingChannel":"unity","entitlementKeys":[],"artifactType":"upmPackage"}}

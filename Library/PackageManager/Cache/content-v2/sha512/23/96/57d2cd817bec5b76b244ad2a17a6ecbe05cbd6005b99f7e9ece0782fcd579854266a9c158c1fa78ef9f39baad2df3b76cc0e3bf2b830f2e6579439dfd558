@@ -1,1 +1,0 @@
-{"status":"Valid","reason":"Signature is ok","isLegacy":false,"attestation":{"version":1,"format":"archive","integrity":"sha256-+j92h4T8A6DoAr1sbhGrwNUHijIqqxenSnq4jWhGPS4=","packageName":"com.unity.2d.animation","packageVersion":"17.0.4","publishingChannel":"unity","entitlementKeys":[],"artifactType":"upmPackage"}}
