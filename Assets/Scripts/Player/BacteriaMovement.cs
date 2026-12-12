@@ -17,6 +17,7 @@ public class BacteriaMovement : MonoBehaviour
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
+        body.gravityScale = 0f;
         mainCamera = Camera.main;
         target = body.position;
     }
@@ -33,6 +34,9 @@ public class BacteriaMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (Time.frameCount % 30 == 0)
+            Debug.Log($"[BactMove] mouse={(Mouse.current != null ? Mouse.current.position.ReadValue().ToString() : "NULL")} target={target} pos={body.position} vel={body.linearVelocity} bodyType={body.bodyType} sim={body.simulated} ts={Time.timeScale} cam={(mainCamera != null ? mainCamera.name : "NULL")}");
+
         Vector2 offset = target - body.position;
         float distance = offset.magnitude;
 

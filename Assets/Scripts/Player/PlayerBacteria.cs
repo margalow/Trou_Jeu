@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-[RequireComponent(typeof(CircleCollider2D), typeof(SpriteRenderer))]
+[RequireComponent(typeof(CircleCollider2D))]
 public class PlayerBacteria : MonoBehaviour
 {
     public FactionManager factionManager;
@@ -18,7 +18,7 @@ public class PlayerBacteria : MonoBehaviour
     void Awake()
     {
         col = GetComponent<CircleCollider2D>();
-        sprite = GetComponent<SpriteRenderer>();
+        sprite = GetComponentInChildren<SpriteRenderer>();
         movement = GetComponent<BacteriaMovement>();
         col.isTrigger = true;
         timeSinceLastConsumption = timeBeforeGameOver;
@@ -26,6 +26,8 @@ public class PlayerBacteria : MonoBehaviour
 
     void Start()
     {
+        if (factionManager == null)
+            factionManager = FindFirstObjectByType<FactionManager>();
         factionManager.Consommee += OnConsume;
     }
 
@@ -52,8 +54,8 @@ public class PlayerBacteria : MonoBehaviour
 
     void GameOver()
     {
-        Time.timeScale = 0f;
         Debug.Log("GAME OVER - Starved!");
+        Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
