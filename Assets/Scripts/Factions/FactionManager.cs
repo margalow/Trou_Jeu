@@ -1,112 +1,117 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class FactionManager : MonoBehaviour
 {
-    [SerializeField] Entite prefab;
+    [SerializeField] Entity prefab;
     [SerializeField] FactionData[] factions;
-    [SerializeField] Rect zone = new Rect(-8f, -4.5f, 16f, 9f);
+    [FormerlySerializedAs("zone")]
+    [SerializeField] Rect area = new Rect(-8f, -4.5f, 16f, 9f);
 
-    [Header("Equilibre")]
-    [SerializeField] float intervalle = 1f;
-    [SerializeField] float reactivite = 0.1f;  // poids de la chaine alimentaire
-    [SerializeField] float retour = 0.05f;     // retour vers la cible
+    [Header("Balance")]
+    [FormerlySerializedAs("intervalle")]
+    [SerializeField] float interval = 1f;
+    [FormerlySerializedAs("reactivite")]
+    [SerializeField] float reactivity = 0.1f;  // weight of the food chain
+    [FormerlySerializedAs("retour")]
+    [SerializeField] float returnRate = 0.05f; // pull back toward the target
 
-    // Le code du joueur s'abonne ici pour appliquer les effets
-    public event Action<FactionData> Consommee;
+    // The player code subscribes here to apply the effects
+    public event Action<FactionData> Consumed;
 
-    readonly Dictionary<FactionData, List<Entite>> vivants = new();
-    readonly Dictionary<FactionData, float> restes = new();
-    float chrono;
+    readonly Dictionary<FactionData, List<Entity>> alive = new();
+    readonly Dictionary<FactionData, float> remainders = new();
+    float timer;
 
     void Start()
     {
-        Debug.Log($"FactionManager.Start() : {factions.Length} factions assignées");
+        Debug.Log($"FactionManager.Start(): {factions.Length} factions assigned");
         foreach (var f in factions)
         {
             if (f == null) { Debug.Log("  - Faction NULL"); continue; }
-            vivants[f] = new List<Entite>();
-            restes[f] = 0f;
-            for (int i = 0; i < f.cible; i++) Creer(f);
-            Debug.Log($"  - Faction {f.name} initialisée : {vivants[f].Count} entités créées");
+            alive[f] = new List<Entity>();
+            remainders[f] = 0f;
+            for (int i = 0; i < f.target; i++) Spawn(f);
+            Debug.Log($"  - Faction {f.name} initialized: {alive[f].Count} entities created");
         }
     }
 
     void Update()
     {
-        chrono += Time.deltaTime;
-        if (chrono < intervalle) return;
-        chrono -= intervalle;
-        Equilibrer();
+        timer += Time.deltaTime;
+        if (timer < interval) return;
+        timer -= interval;
+        Balance();
     }
 
-    public void Consommer(Entite e)
+    public void Consume(Entity e)
     {
-        if (e == null || !vivants[e.Faction].Remove(e)) return;
-        Consommee?.Invoke(e.Faction);
+        if (e == null || !alive[e.Faction].Remove(e)) return;
+        Consumed?.Invoke(e.Faction);
         Destroy(e.gameObject);
     }
 
-    float Ratio(FactionData f) => (float)vivants[f].Count / f.cible;
+    float Ratio(FactionData f) => (float)alive[f].Count / f.target;
 
-    void Equilibrer()
+    void Balance()
     {
-        // On calcule toutes les variations avant d'en appliquer une seule
+        // Compute all variations before applying any of them
         var variations = new Dictionary<FactionData, float>();
 
         foreach (var f in factions)
         {
             if (f == null) continue;
-            float proie = f.proie != null ? Ratio(f.proie) : 1f;
-            float predateur = 1f;
-            foreach (var autre in factions)
-                if (autre != null && autre.proie == f) predateur = Ratio(autre);
+            float preyRatio = f.prey != null ? Ratio(f.prey) : 1f;
+            float predatorRatio = 1f;
+            foreach (var other in factions)
+                if (other != null && other.prey == f) predatorRatio = Ratio(other);
 
-            float taux = reactivite * (proie - predateur) + retour * (1f - Ratio(f));
-            variations[f] = taux * f.cible;
+            float rate = reactivity * (preyRatio - predatorRatio) + returnRate * (1f - Ratio(f));
+            variations[f] = rate * f.target;
         }
 
         foreach (var f in factions)
         {
             if (f == null) continue;
-            // On garde la partie decimale pour le tour suivant
-            restes[f] += variations[f];
-            int n = (int)restes[f];
-            restes[f] -= n;
+            // Keep the fractional part for the next tick
+            remainders[f] += variations[f];
+            int n = (int)remainders[f];
+            remainders[f] -= n;
 
-            int voulu = Mathf.Clamp(vivants[f].Count + n, f.minimum, f.maximum);
-            while (vivants[f].Count < voulu) Creer(f);
-            while (vivants[f].Count > voulu) Retirer(f);
+            int wanted = Mathf.Clamp(alive[f].Count + n, f.minimum, f.maximum);
+            while (alive[f].Count < wanted) Spawn(f);
+            while (alive[f].Count > wanted) RemoveLast(f);
         }
     }
 
-    void Creer(FactionData f)
+    void Spawn(FactionData f)
     {
         var position = new Vector2(
-            UnityEngine.Random.Range(zone.xMin, zone.xMax),
-            UnityEngine.Random.Range(zone.yMin, zone.yMax));
+            UnityEngine.Random.Range(area.xMin, area.xMax),
+            UnityEngine.Random.Range(area.yMin, area.yMax));
 
         var e = Instantiate(prefab, position, Quaternion.identity, transform);
-        e.Init(f, zone);
-        vivants[f].Add(e);
+        e.Init(f, area);
+        alive[f].Add(e);
     }
 
-    void Retirer(FactionData f)
+    void RemoveLast(FactionData f)
     {
-        int dernier = vivants[f].Count - 1;
-        Destroy(vivants[f][dernier].gameObject);
-        vivants[f].RemoveAt(dernier);
+        int last = alive[f].Count - 1;
+        Destroy(alive[f][last].gameObject);
+        alive[f].RemoveAt(last);
     }
 
-    // Affichage de debug des populations
+    // Debug display of the populations
     void OnGUI()
     {
         int y = 10;
         foreach (var f in factions)
         {
-            if (f == null || !vivants.ContainsKey(f)) continue;
-            GUI.Label(new Rect(10, y, 300, 20), $"{f.name} : {vivants[f].Count} / {f.cible}");
+            if (f == null || !alive.ContainsKey(f)) continue;
+            GUI.Label(new Rect(10, y, 300, 20), $"{f.name} : {alive[f].Count} / {f.target}");
             y += 20;
         }
     }

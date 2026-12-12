@@ -34,7 +34,7 @@ public class PlayerBacteria : MonoBehaviour
     {
         if (factionManager == null)
             factionManager = FindFirstObjectByType<FactionManager>();
-        factionManager.Consommee += OnConsume;
+        factionManager.Consumed += OnConsume;
     }
 
     void Update()
@@ -46,8 +46,8 @@ public class PlayerBacteria : MonoBehaviour
 
     void OnTriggerStay2D(Collider2D collision)
     {
-        if (collision.TryGetComponent(out Entite e))
-            factionManager.Consommer(e);
+        if (collision.TryGetComponent(out Entity e))
+            factionManager.Consume(e);
     }
 
     void OnConsume(FactionData faction)
@@ -57,7 +57,7 @@ public class PlayerBacteria : MonoBehaviour
         if (consumedCount % Mathf.Max(1, consumptionsPerGrowth) == 0)
             transform.localScale += new Vector3(growthStep, growthStep, 0f);
         movement.SetMaxSpeed(initialMaxSpeed * Mathf.Pow(1.05f, transform.localScale.x));
-        sprite.color = Color.Lerp(sprite.color, faction.couleur, 0.1f);
+        sprite.color = Color.Lerp(sprite.color, faction.color, 0.1f);
     }
 
     void GameOver()
@@ -70,6 +70,6 @@ public class PlayerBacteria : MonoBehaviour
     void OnDestroy()
     {
         if (factionManager != null)
-            factionManager.Consommee -= OnConsume;
+            factionManager.Consumed -= OnConsume;
     }
 }
