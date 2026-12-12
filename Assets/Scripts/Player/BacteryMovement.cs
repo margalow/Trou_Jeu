@@ -12,6 +12,8 @@ public class BacteriaMovement : MonoBehaviour
     private Camera mainCamera;
     private Vector2 target;
 
+    public void SetMaxSpeed(float speed) => maxSpeed = speed;
+
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();

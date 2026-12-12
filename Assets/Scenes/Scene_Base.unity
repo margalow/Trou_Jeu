@@ -233,7 +233,7 @@ Camera:
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
-  m_TargetEye: 0
+  m_TargetEye: 3
   m_HDR: 1
   m_AllowMSAA: 0
   m_AllowDynamicResolution: 0
@@ -406,11 +406,104 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8814348794570538981, guid: 63183ceb2512e4245bed1aaba526b66a, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 712331279455783591, guid: 63183ceb2512e4245bed1aaba526b66a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 799798868}
   m_SourcePrefab: {fileID: 100100000, guid: 63183ceb2512e4245bed1aaba526b66a, type: 3}
+--- !u!1 &799798866 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 712331279455783591, guid: 63183ceb2512e4245bed1aaba526b66a, type: 3}
+  m_PrefabInstance: {fileID: 799798865}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &799798868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 799798866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 683b72aa9462927959e8a62f0165808c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::FactionManager
+  prefab: {fileID: 4981044748353333157, guid: 46aee2bd00fac88a2be670b3578ea652, type: 3}
+  factions:
+  - {fileID: 0, guid: 17ff84b8669c74125a3609e54dca3ca7, type: 3}
+  - {fileID: 0, guid: a4eb0de8e35101886b9960e8f9fd64c2, type: 3}
+  - {fileID: 0, guid: 5a970fd57a981fd0f8ea8c1a88729f3d, type: 3}
+  zone:
+    serializedVersion: 2
+    x: -8
+    y: -4.5
+    width: 16
+    height: 9
+  intervalle: 1
+  reactivite: 0.1
+  retour: 0.05
+--- !u!1 &1997728324
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1997728326}
+  - component: {fileID: 1997728325}
+  m_Layer: 0
+  m_Name: GameBoard
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1997728325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1997728324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 683b72aa9462927959e8a62f0165808c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::FactionManager
+  prefab: {fileID: 4981044748353333157, guid: 46aee2bd00fac88a2be670b3578ea652, type: 3}
+  factions:
+  - {fileID: 0, guid: 17ff84b8669c74125a3609e54dca3ca7, type: 3}
+  - {fileID: 0, guid: a4eb0de8e35101886b9960e8f9fd64c2, type: 3}
+  - {fileID: 0, guid: 5a970fd57a981fd0f8ea8c1a88729f3d, type: 3}
+  zone:
+    serializedVersion: 2
+    x: -8
+    y: -4.5
+    width: 16
+    height: 9
+  intervalle: 1
+  reactivite: 0.1
+  retour: 0.05
+--- !u!4 &1997728326
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1997728324}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &3092368122000054901
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -476,3 +569,4 @@ SceneRoots:
   - {fileID: 619394802}
   - {fileID: 799798865}
   - {fileID: 3092368122000054901}
+  - {fileID: 1997728326}
