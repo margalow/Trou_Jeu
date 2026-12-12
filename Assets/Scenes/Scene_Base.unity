@@ -427,6 +427,7 @@ GameObject:
   - component: {fileID: 1997728326}
   - component: {fileID: 1997728325}
   - component: {fileID: 1997728330}
+  - component: {fileID: 1997728331}
   m_Layer: 0
   m_Name: GameBoard
   m_TagString: Untagged
@@ -559,7 +560,7 @@ SceneRoots:
   - {fileID: 799798865}
   - {fileID: 3092368122000054901}
   - {fileID: 1997728326}
---- !u!114 &1997728330
+--- !u!114 &1997728331
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
