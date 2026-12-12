@@ -91,7 +91,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33f89f63cfa7944e6a8e9ab44866fc8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BacteriaMovement
-  maxSpeed: 8
+  maxSpeed: 2
   maxSpeedDistance: 5
   deadZone: 0.1
 --- !u!58 &7000000000000000001
@@ -144,6 +144,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBacteria
   factionManager: {fileID: 0}
   timeBeforeGameOver: 5
+  growthStep: 0.01
+  consumptionsPerGrowth: 1
 --- !u!1001 &8312818667221591542
 PrefabInstance:
   m_ObjectHideFlags: 0
