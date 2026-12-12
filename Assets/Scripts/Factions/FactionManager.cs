@@ -7,8 +7,7 @@ public class FactionManager : MonoBehaviour
 {
     [SerializeField] Entity prefab;
     [SerializeField] FactionData[] factions;
-    [FormerlySerializedAs("zone")]
-    [SerializeField] Rect area = new Rect(-8f, -4.5f, 16f, 9f);
+    [SerializeField] World world;
 
     [Header("Balance")]
     [FormerlySerializedAs("intervalle")]
@@ -30,6 +29,14 @@ public class FactionManager : MonoBehaviour
     {
         get => returnRate;
         set => returnRate = Mathf.Max(0f, value);
+
+    }
+
+    void Awake()
+    {
+        // Fallback so existing scenes keep working without manual setup
+        if (world == null) world = GetComponent<World>();
+        if (world == null) world = gameObject.AddComponent<RectWorld>();
     }
 
     void Start()
@@ -95,12 +102,8 @@ public class FactionManager : MonoBehaviour
 
     void Spawn(FactionData f)
     {
-        var position = new Vector2(
-            UnityEngine.Random.Range(area.xMin, area.xMax),
-            UnityEngine.Random.Range(area.yMin, area.yMax));
-
-        var e = Instantiate(prefab, position, Quaternion.identity, transform);
-        e.Init(f, area);
+        var e = Instantiate(prefab, world.RandomPoint(), Quaternion.identity, transform);
+        e.Init(f, world);
         alive[f].Add(e);
     }
 
