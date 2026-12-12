@@ -12,7 +12,9 @@ public class BacteriaMovement : MonoBehaviour
     private Camera mainCamera;
     private Vector2 target;
 
-    public void SetMaxSpeed(float speed) => maxSpeed = speed;
+    private float speedMultiplier = 1f;
+
+    public void SetSpeedMultiplier(float multiplier) => speedMultiplier = multiplier;
 
     private void Awake()
     {
@@ -46,7 +48,7 @@ public class BacteriaMovement : MonoBehaviour
             return;
         }
 
-        float speed = maxSpeed *
+        float speed = maxSpeed * speedMultiplier *
             Mathf.Clamp01(distance / maxSpeedDistance);
 
         body.linearVelocity = offset.normalized * speed;

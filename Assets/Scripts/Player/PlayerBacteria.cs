@@ -16,7 +16,6 @@ public class PlayerBacteria : MonoBehaviour
     SpriteRenderer sprite;
     BacteriaMovement movement;
     float timeSinceLastConsumption;
-    float initialMaxSpeed = 8f;
     int consumedCount;
 
     public float TimeSinceLastConsumption => timeSinceLastConsumption;
@@ -56,7 +55,7 @@ public class PlayerBacteria : MonoBehaviour
         consumedCount++;
         if (consumedCount % Mathf.Max(1, consumptionsPerGrowth) == 0)
             transform.localScale += new Vector3(growthStep, growthStep, 0f);
-        movement.SetMaxSpeed(initialMaxSpeed * Mathf.Pow(1.05f, transform.localScale.x));
+        movement.SetSpeedMultiplier(Mathf.Pow(1.05f, transform.localScale.x));
         sprite.color = Color.Lerp(sprite.color, faction.color, 0.1f);
     }
 
