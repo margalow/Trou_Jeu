@@ -6,12 +6,18 @@ public class PlayerBacteria : MonoBehaviour
 {
     public FactionManager factionManager;
     [SerializeField] float timeBeforeGameOver = 5f;
+    [Header("Growth")]
+    [Tooltip("Scale added each time the bacteria grows (1px = 0.01 if PPU = 100)")]
+    [SerializeField] float growthStep = 0.01f;
+    [Tooltip("Number of consumptions needed for one growth step")]
+    [SerializeField] int consumptionsPerGrowth = 10;
 
     CircleCollider2D col;
     SpriteRenderer sprite;
     BacteriaMovement movement;
     float timeSinceLastConsumption;
     float initialMaxSpeed = 8f;
+    int consumedCount;
 
     public float TimeSinceLastConsumption => timeSinceLastConsumption;
 
@@ -47,7 +53,9 @@ public class PlayerBacteria : MonoBehaviour
     void OnConsume(FactionData faction)
     {
         timeSinceLastConsumption = timeBeforeGameOver;
-        transform.localScale *= 1.1f;
+        consumedCount++;
+        if (consumedCount % Mathf.Max(1, consumptionsPerGrowth) == 0)
+            transform.localScale += new Vector3(growthStep, growthStep, 0f);
         movement.SetMaxSpeed(initialMaxSpeed * Mathf.Pow(1.05f, transform.localScale.x));
         sprite.color = Color.Lerp(sprite.color, faction.couleur, 0.1f);
     }
