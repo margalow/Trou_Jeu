@@ -1,0 +1,13 @@
+AnimatedEntityIdTileEditor
+UnityEditor
+Tilemaps
+Experimental
+AnimatedTileEditor
+UnityEngine
+AutoEntityIdTileEditor
+HexagonalRuleEntityIdTileEditor
+IsometricRuleEntityIdTileEditor
+RuleEntityIdTileEditor
+RuleEntityIdTileTemplate
+RuleEntityIdTileTemplateUtility
+PopulateRuleOverideTileWizard

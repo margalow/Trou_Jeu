@@ -1,0 +1,1 @@
+{"status":"Valid","reason":"Signature is ok","isLegacy":false,"attestation":{"version":1,"format":"archive","integrity":"sha256-e8RAf8xvDoW0f9TxDEj94gZqsQYvzRbMWtSI4RfbMLA=","packageName":"com.unity.2d.spriteshape","packageVersion":"17.0.2","publishingChannel":"unity","entitlementKeys":[],"artifactType":"upmPackage"}}

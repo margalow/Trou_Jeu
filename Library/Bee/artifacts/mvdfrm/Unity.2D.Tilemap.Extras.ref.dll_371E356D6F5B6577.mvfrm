@@ -1,0 +1,14 @@
+AnimatedEntityIdTile
+Unity
+Tilemaps
+Experimental
+AutoEntityIdTile
+HexagonalRuleEntityIdTile
+IsometricRuleEntityIdTile
+RuleEntityIdTile
+RuleMatchSerializable
+RuleMatchInput
+RuleMatchOutput
+AdvancedRuleOverrideTile
+UnityEngine
+RuleOverrideTile

@@ -1,0 +1,9 @@
+{
+  "name": "Unity.U2D.Physics",
+  "references": [
+    "Unity.Collections"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": true
+}

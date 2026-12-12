@@ -1,0 +1,20 @@
+{
+    "name": "Unity.2D.Tilemap.Extras.Editor",
+    "rootNamespace": "",
+    "references": [
+        "Unity.2D.Tilemap.Extras",
+        "Unity.2D.Tilemap.Editor",
+        "Unity.2D.Tilemap.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

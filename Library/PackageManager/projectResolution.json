@@ -1,0 +1,644 @@
+{
+  "context": {
+    "projectPath": "C:/Users/Admin/Documents/GIT/Trou_Jeu/Packages",
+    "unityVersion": "6000.7.0f1"
+  },
+  "inputs": [
+    "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Packages\\manifest.json",
+    "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Packages\\packages-lock.json",
+    "C:\\Program Files\\Unity\\Hub\\Editor\\6000.7.0f1\\Editor\\Data\\Resources\\PackageManager\\BuiltInPackages\\BuiltInPackagesCombined.sha1"
+  ],
+  "outputs": {
+    "com.unity.2d.animation@17.0.4": {
+      "name": "com.unity.2d.animation",
+      "displayName": "2D Animation",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.2d.animation@0bf836de67c4",
+      "fingerprint": "0bf836de67c4351117fc6489ffc528d490e2191a",
+      "editorCompatibility": "6000.7.0b1",
+      "version": "17.0.4",
+      "source": "registry",
+      "testable": false
+    },
+    "com.unity.2d.aseprite@7.0.2": {
+      "name": "com.unity.2d.aseprite",
+      "displayName": "2D Aseprite Importer",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.2d.aseprite@6cc81ed7b96c",
+      "fingerprint": "6cc81ed7b96cfb171d25bb4c2cf890fb66b41d60",
+      "editorCompatibility": "6000.7.0a5",
+      "version": "7.0.2",
+      "source": "registry",
+      "testable": false
+    },
+    "com.unity.2d.physics@1.2.0": {
+      "name": "com.unity.2d.physics",
+      "displayName": "2D Physics Core",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.2d.physics@9787bfeaafc6",
+      "fingerprint": "9787bfeaafc6ee0f387fd2ba8f19cab8b9c0e2c5",
+      "editorCompatibility": "6000.7.0b1",
+      "version": "1.2.0",
+      "source": "registry",
+      "testable": false
+    },
+    "com.unity.2d.psdimporter@16.0.3": {
+      "name": "com.unity.2d.psdimporter",
+      "displayName": "2D PSD Importer",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.2d.psdimporter@965ce805bb30",
+      "fingerprint": "965ce805bb302a574a0bb7c217da9d2c820ebc30",
+      "editorCompatibility": "6000.7.0a5",
+      "version": "16.0.3",
+      "source": "registry",
+      "testable": false
+    },
+    "com.unity.2d.sprite@1.0.0": {
+      "name": "com.unity.2d.sprite",
+      "displayName": "2D Sprite",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.2d.sprite@1f63a71d01a8",
+      "fingerprint": "1f63a71d01a851a1c67173da0ab7c5dd50692fde",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.2d.spriteshape@17.0.2": {
+      "name": "com.unity.2d.spriteshape",
+      "displayName": "2D SpriteShape",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.2d.spriteshape@14c66a85a681",
+      "fingerprint": "14c66a85a6810500fa01fc9e0ec8162c1a262cff",
+      "editorCompatibility": "6000.7.0a5",
+      "version": "17.0.2",
+      "source": "registry",
+      "testable": false
+    },
+    "com.unity.2d.tilemap@1.0.0": {
+      "name": "com.unity.2d.tilemap",
+      "displayName": "2D Tilemap Editor",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.2d.tilemap@cda6503ea02c",
+      "fingerprint": "cda6503ea02cd293f5b9a1dadd95a523f9a1d358",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.2d.tilemap.extras@10.0.2": {
+      "name": "com.unity.2d.tilemap.extras",
+      "displayName": "2D Tilemap Extras",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.2d.tilemap.extras@8449631a341d",
+      "fingerprint": "8449631a341d7dd354657cf937c1bcc7bdaab6df",
+      "editorCompatibility": "6000.7.0a6",
+      "version": "10.0.2",
+      "source": "registry",
+      "testable": false
+    },
+    "com.unity.2d.tooling@5.0.2": {
+      "name": "com.unity.2d.tooling",
+      "displayName": "2D Tooling",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.2d.tooling@db073d59ccd2",
+      "fingerprint": "db073d59ccd20702b5f43784cf96e7eadd082360",
+      "editorCompatibility": "6000.7.0a5",
+      "version": "5.0.2",
+      "source": "registry",
+      "testable": false
+    },
+    "com.unity.ai.navigation@2.0.17": {
+      "name": "com.unity.ai.navigation",
+      "displayName": "AI Navigation",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.ai.navigation@bb03111bde40",
+      "fingerprint": "bb03111bde40f24425d54baf2ddbbd9f0e732d83",
+      "editorCompatibility": "6000.0.0a1",
+      "version": "2.0.17",
+      "source": "registry",
+      "testable": false
+    },
+    "com.unity.collab-proxy@2.15.0": {
+      "name": "com.unity.collab-proxy",
+      "displayName": "Unity Version Control",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.collab-proxy@a8ed216c148f",
+      "fingerprint": "a8ed216c148f5d50f1d44d3fa71768b2fba64c23",
+      "editorCompatibility": "6000.0.0a1",
+      "version": "2.15.0",
+      "source": "registry",
+      "testable": false
+    },
+    "com.unity.ide.rider@3.0.38": {
+      "name": "com.unity.ide.rider",
+      "displayName": "JetBrains Rider Editor",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.ide.rider@1f60b3138684",
+      "fingerprint": "1f60b3138684c97af67aa8d911b1632ba916d29d",
+      "editorCompatibility": "2021.3.0a1",
+      "version": "3.0.38",
+      "source": "registry",
+      "testable": false
+    },
+    "com.unity.ide.visualstudio@2.0.29": {
+      "name": "com.unity.ide.visualstudio",
+      "displayName": "Visual Studio Editor",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.ide.visualstudio@42af3a235209",
+      "fingerprint": "42af3a235209974579e5d38b6839611458b5a0dd",
+      "editorCompatibility": "2021.3.0a1",
+      "version": "2.0.29",
+      "source": "registry",
+      "testable": false
+    },
+    "com.unity.inputsystem@6.7.0": {
+      "name": "com.unity.inputsystem",
+      "displayName": "Input System",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.inputsystem@c9ac0c56aede",
+      "fingerprint": "c9ac0c56aede071e7f746ebcba2be7b29411a5c7",
+      "version": "6.7.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.render-pipelines.universal@17.7.0": {
+      "name": "com.unity.render-pipelines.universal",
+      "displayName": "Universal Render Pipeline",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.render-pipelines.universal@713cdbd875f7",
+      "fingerprint": "713cdbd875f7b79f3016be789ec72fc7cf4444c0",
+      "version": "17.7.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.test-framework@1.9.0": {
+      "name": "com.unity.test-framework",
+      "displayName": "Test Framework",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.test-framework@952f6b43970a",
+      "fingerprint": "952f6b43970a157f33d81fa479a4e0bb6e514fd8",
+      "version": "1.9.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.timeline@6.7.0": {
+      "name": "com.unity.timeline",
+      "displayName": "Timeline",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.timeline@0466ebfe4336",
+      "fingerprint": "0466ebfe4336bf0e8c6ed7281e7c458249c7b1c9",
+      "version": "6.7.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.ugui@2.7.0": {
+      "name": "com.unity.ugui",
+      "displayName": "uGUI",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.ugui@3dbfbfebfadf",
+      "fingerprint": "3dbfbfebfadf0067da8fa6573b705bfdd141d7a3",
+      "version": "2.7.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.visualscripting@1.9.13": {
+      "name": "com.unity.visualscripting",
+      "displayName": "Visual Scripting",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.visualscripting@f7fc8a0b602c",
+      "fingerprint": "f7fc8a0b602c998ea6404d87f349b57562b248a2",
+      "editorCompatibility": "6000.0.0a1",
+      "version": "1.9.13",
+      "source": "registry",
+      "testable": false
+    },
+    "com.unity.modules.accessibility@1.0.0": {
+      "name": "com.unity.modules.accessibility",
+      "displayName": "Accessibility",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.accessibility",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.adaptiveperformance@1.0.0": {
+      "name": "com.unity.modules.adaptiveperformance",
+      "displayName": "Adaptive Performance",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.adaptiveperformance",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.ai@1.0.0": {
+      "name": "com.unity.modules.ai",
+      "displayName": "AI",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.ai",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.androidjni@1.0.0": {
+      "name": "com.unity.modules.androidjni",
+      "displayName": "Android JNI",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.androidjni",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.animation@1.0.0": {
+      "name": "com.unity.modules.animation",
+      "displayName": "Animation",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.animation",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.assetbundle@1.0.0": {
+      "name": "com.unity.modules.assetbundle",
+      "displayName": "Asset Bundle",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.assetbundle",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.audio@1.0.0": {
+      "name": "com.unity.modules.audio",
+      "displayName": "Audio",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.audio",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.cloth@1.0.0": {
+      "name": "com.unity.modules.cloth",
+      "displayName": "Cloth",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.cloth",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.director@1.0.0": {
+      "name": "com.unity.modules.director",
+      "displayName": "Director",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.director",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.imageconversion@1.0.0": {
+      "name": "com.unity.modules.imageconversion",
+      "displayName": "Image Conversion",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.imageconversion",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.imgui@1.0.0": {
+      "name": "com.unity.modules.imgui",
+      "displayName": "IMGUI",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.imgui",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.jsonserialize@1.0.0": {
+      "name": "com.unity.modules.jsonserialize",
+      "displayName": "JSONSerialize",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.jsonserialize",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.localizationruntime@1.0.0": {
+      "name": "com.unity.modules.localizationruntime",
+      "displayName": "Localization Runtime",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.localizationruntime",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.particlesystem@1.0.0": {
+      "name": "com.unity.modules.particlesystem",
+      "displayName": "Particle System",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.particlesystem",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.physics@1.0.0": {
+      "name": "com.unity.modules.physics",
+      "displayName": "Physics",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.physics",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.physics2d@1.0.0": {
+      "name": "com.unity.modules.physics2d",
+      "displayName": "Physics 2D",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.physics2d",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.physicscore2d@1.0.0": {
+      "name": "com.unity.modules.physicscore2d",
+      "displayName": "Physics Core 2D",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.physicscore2d",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.screencapture@1.0.0": {
+      "name": "com.unity.modules.screencapture",
+      "displayName": "Screen Capture",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.screencapture",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.smartstrings@1.0.0": {
+      "name": "com.unity.modules.smartstrings",
+      "displayName": "Smart Strings",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.smartstrings",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.spritemask@1.0.0": {
+      "name": "com.unity.modules.spritemask",
+      "displayName": "Sprite Mask",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.spritemask",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.terrain@1.0.0": {
+      "name": "com.unity.modules.terrain",
+      "displayName": "Terrain",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.terrain",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.terrainphysics@1.0.0": {
+      "name": "com.unity.modules.terrainphysics",
+      "displayName": "Terrain Physics",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.terrainphysics",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.tetgen@1.0.0": {
+      "name": "com.unity.modules.tetgen",
+      "displayName": "Tetgen",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.tetgen",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.tilemap@1.0.0": {
+      "name": "com.unity.modules.tilemap",
+      "displayName": "Tilemap",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.tilemap",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.timelinefoundation@1.0.0": {
+      "name": "com.unity.modules.timelinefoundation",
+      "displayName": "Timeline Foundation",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.timelinefoundation",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.ui@1.0.0": {
+      "name": "com.unity.modules.ui",
+      "displayName": "UI",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.ui",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.uielements@1.0.0": {
+      "name": "com.unity.modules.uielements",
+      "displayName": "UIElements",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.uielements",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.umbra@1.0.0": {
+      "name": "com.unity.modules.umbra",
+      "displayName": "Umbra",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.umbra",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.unityanalytics@1.0.0": {
+      "name": "com.unity.modules.unityanalytics",
+      "displayName": "Unity Analytics",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.unityanalytics",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.unitywebrequest@1.0.0": {
+      "name": "com.unity.modules.unitywebrequest",
+      "displayName": "Unity Web Request",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.unitywebrequest",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.unitywebrequestassetbundle@1.0.0": {
+      "name": "com.unity.modules.unitywebrequestassetbundle",
+      "displayName": "Unity Web Request Asset Bundle",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.unitywebrequestassetbundle",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.unitywebrequestaudio@1.0.0": {
+      "name": "com.unity.modules.unitywebrequestaudio",
+      "displayName": "Unity Web Request Audio",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.unitywebrequestaudio",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.unitywebrequesttexture@1.0.0": {
+      "name": "com.unity.modules.unitywebrequesttexture",
+      "displayName": "Unity Web Request Texture",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.unitywebrequesttexture",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.unitywebrequestwww@1.0.0": {
+      "name": "com.unity.modules.unitywebrequestwww",
+      "displayName": "Unity Web Request WWW",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.unitywebrequestwww",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.vectorgraphics@1.0.0": {
+      "name": "com.unity.modules.vectorgraphics",
+      "displayName": "Vector Graphics",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.vectorgraphics",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.vehicles@1.0.0": {
+      "name": "com.unity.modules.vehicles",
+      "displayName": "Vehicles",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.vehicles",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.video@1.0.0": {
+      "name": "com.unity.modules.video",
+      "displayName": "Video",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.video",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.wind@1.0.0": {
+      "name": "com.unity.modules.wind",
+      "displayName": "Wind",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.wind",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.xr@1.0.0": {
+      "name": "com.unity.modules.xr",
+      "displayName": "XR",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.xr",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.subsystems@1.0.0": {
+      "name": "com.unity.modules.subsystems",
+      "displayName": "Subsystems",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.subsystems",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.modules.hierarchycore@1.0.0": {
+      "name": "com.unity.modules.hierarchycore",
+      "displayName": "Hierarchy Core",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.modules.hierarchycore",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.ext.nunit@2.1.1": {
+      "name": "com.unity.ext.nunit",
+      "displayName": "Custom NUnit",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.ext.nunit@f6178be85c6e",
+      "fingerprint": "f6178be85c6e316d675e3a12beb97f44a0c93e68",
+      "version": "2.1.1",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.render-pipelines.core@17.7.0": {
+      "name": "com.unity.render-pipelines.core",
+      "displayName": "Scriptable Render Pipeline Core",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.render-pipelines.core@a40cd0677441",
+      "fingerprint": "a40cd0677441e8571dc115902b376915231964f2",
+      "version": "17.7.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.shadergraph@17.7.0": {
+      "name": "com.unity.shadergraph",
+      "displayName": "Shader Graph",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.shadergraph@96fdeecf71e5",
+      "fingerprint": "96fdeecf71e5ce881ae72ae041b3e192f6f64daf",
+      "version": "17.7.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.render-pipelines.universal-config@17.7.0": {
+      "name": "com.unity.render-pipelines.universal-config",
+      "displayName": "Universal Render Pipeline Config",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.render-pipelines.universal-config@767fc04a69c2",
+      "fingerprint": "767fc04a69c2867ebe9ce404a7a404b0dfb70eef",
+      "version": "17.7.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.2d.common@16.0.2": {
+      "name": "com.unity.2d.common",
+      "displayName": "2D Common",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.2d.common@bae9d2d557e8",
+      "fingerprint": "bae9d2d557e82bf00b1654df6402629e9242793b",
+      "editorCompatibility": "6000.7.0a5",
+      "version": "16.0.2",
+      "source": "registry",
+      "testable": false
+    },
+    "com.unity.burst@2.0.0": {
+      "name": "com.unity.burst",
+      "displayName": "Burst",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.burst@626e66ab421b",
+      "fingerprint": "626e66ab421bf31cfa602bb20675290e2a514b01",
+      "version": "2.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.collections@6.7.0": {
+      "name": "com.unity.collections",
+      "displayName": "Collections",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.collections@6d25d07c5a2e",
+      "fingerprint": "6d25d07c5a2e520fa64fcfe964f2677eae70e0f1",
+      "version": "6.7.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.mathematics@1.4.0": {
+      "name": "com.unity.mathematics",
+      "displayName": "Mathematics",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.mathematics@8306a64d0cd6",
+      "fingerprint": "8306a64d0cd683e2e50ce0d909c1f82e70f75669",
+      "version": "1.4.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.searcher@4.9.5": {
+      "name": "com.unity.searcher",
+      "displayName": "Searcher",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.searcher@a463122f2c00",
+      "fingerprint": "a463122f2c00f83398f41790942a0793431e70ea",
+      "editorCompatibility": "6000.0.0a1",
+      "version": "4.9.5",
+      "source": "registry",
+      "testable": false
+    },
+    "com.unity.graph-authoring@1.0.0": {
+      "name": "com.unity.graph-authoring",
+      "displayName": "Graph Authoring",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.graph-authoring@cfd2588851ee",
+      "fingerprint": "cfd2588851ee248c7989396b0917e843c54c1c6d",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.profiling.core@1.0.3": {
+      "name": "com.unity.profiling.core",
+      "displayName": "Unity Profiling Core API",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.profiling.core@9f367c25a5d3",
+      "fingerprint": "9f367c25a5d3ffa60e179c63654c79925679d0b2",
+      "version": "1.0.3",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.nuget.mono-cecil@1.11.6": {
+      "name": "com.unity.nuget.mono-cecil",
+      "displayName": "Mono Cecil",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.nuget.mono-cecil@ecb9724e46ff",
+      "fingerprint": "ecb9724e46fff855c46a4f37f0a3377a3cfffc06",
+      "editorCompatibility": "2019.4.0a1",
+      "version": "1.11.6",
+      "source": "registry",
+      "testable": false
+    },
+    "com.unity.test-framework.performance@6.7.0": {
+      "name": "com.unity.test-framework.performance",
+      "displayName": "Performance testing API",
+      "resolvedPath": "C:\\Users\\Admin\\Documents\\GIT\\Trou_Jeu\\Library\\PackageCache\\com.unity.test-framework.performance@df7918ed21f5",
+      "fingerprint": "df7918ed21f5af0ef2a76afc6bf76100e2d16a57",
+      "version": "6.7.0",
+      "source": "builtin",
+      "testable": false
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"status":"Valid","reason":"Signature is ok","isLegacy":false,"attestation":{"version":1,"format":"archive","integrity":"sha256-h+tkbPTI3alsIAHImVqudQHdmTWe9VgpG8ahARPnRMw=","packageName":"com.unity.2d.psdimporter","packageVersion":"16.0.3","publishingChannel":"unity","entitlementKeys":[],"artifactType":"upmPackage"}}

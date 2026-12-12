@@ -1,0 +1,1 @@
+{"status":"Valid","reason":"Signature is ok","isLegacy":false,"attestation":{"version":1,"format":"archive","integrity":"sha256-WgahZEr3CxGBhT43OVVkD9rFew6+Lu7ua1Wk8RtvbcI=","packageName":"com.unity.2d.common","packageVersion":"16.0.2","publishingChannel":"unity","entitlementKeys":[],"artifactType":"upmPackage"}}

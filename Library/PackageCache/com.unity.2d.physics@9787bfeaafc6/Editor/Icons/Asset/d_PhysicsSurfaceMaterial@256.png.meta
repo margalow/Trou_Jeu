@@ -1,0 +1,232 @@
+fileFormatVersion: 2
+guid: c6100d74be49d1b44a601caa264da390
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7268072955501278050
+    second: d_PhysicsSurfaceMaterial@256_0
+  - first:
+      213: 3650464304496200750
+    second: d_PhysicsSurfaceMaterial@256_1
+  - first:
+      213: -1506466666374512450
+    second: d_PhysicsSurfaceMaterial@256_2
+  - first:
+      213: 5159874000911616528
+    second: d_PhysicsSurfaceMaterial@256_3
+  - first:
+      213: -5541247957383171763
+    second: d_PhysicsSurfaceMaterial@256_4
+  - first:
+      213: 6487556728286056560
+    second: d_PhysicsSurfaceMaterial@256_5
+  - first:
+      213: 2599016365063157629
+    second: d_PhysicsSurfaceMaterial@256_6
+  - first:
+      213: -5281143563177459442
+    second: d_PhysicsSurfaceMaterial@256_7
+  - first:
+      213: -8254695604106130838
+    second: d_PhysicsSurfaceMaterial@256_8
+  - first:
+      213: -8131988996441486179
+    second: d_PhysicsSurfaceMaterial@256_9
+  - first:
+      213: 3262762762751060716
+    second: d_PhysicsSurfaceMaterial@256_10
+  - first:
+      213: 2003530459298710439
+    second: d_PhysicsSurfaceMaterial@256_11
+  - first:
+      213: 5166072134736703668
+    second: d_PhysicsSurfaceMaterial@256_12
+  - first:
+      213: 8204578658919778725
+    second: d_PhysicsSurfaceMaterial@256_13
+  - first:
+      213: -8408535093747477771
+    second: d_PhysicsSurfaceMaterial@256_14
+  - first:
+      213: 5356134962383768442
+    second: d_PhysicsSurfaceMaterial@256_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: CloudRendering
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: d_PhysicsSurfaceMaterial@256
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7ae565258e933b4d8d13f91cf0929c2
+      internalID: 13449598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7227e6b967dd34c4eb14cd95d97a888f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      d_PhysicsSurfaceMaterial@256: 13449598
+      d_PhysicsSurfaceMaterial@256_0: 7268072955501278050
+      d_PhysicsSurfaceMaterial@256_1: 3650464304496200750
+      d_PhysicsSurfaceMaterial@256_10: 3262762762751060716
+      d_PhysicsSurfaceMaterial@256_11: 2003530459298710439
+      d_PhysicsSurfaceMaterial@256_12: 5166072134736703668
+      d_PhysicsSurfaceMaterial@256_13: 8204578658919778725
+      d_PhysicsSurfaceMaterial@256_14: -8408535093747477771
+      d_PhysicsSurfaceMaterial@256_15: 5356134962383768442
+      d_PhysicsSurfaceMaterial@256_2: -1506466666374512450
+      d_PhysicsSurfaceMaterial@256_3: 5159874000911616528
+      d_PhysicsSurfaceMaterial@256_4: -5541247957383171763
+      d_PhysicsSurfaceMaterial@256_5: 6487556728286056560
+      d_PhysicsSurfaceMaterial@256_6: 2599016365063157629
+      d_PhysicsSurfaceMaterial@256_7: -5281143563177459442
+      d_PhysicsSurfaceMaterial@256_8: -8254695604106130838
+      d_PhysicsSurfaceMaterial@256_9: -8131988996441486179
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
