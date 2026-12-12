@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
+  - component: {fileID: 519420033}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -421,6 +422,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1997728326}
   - component: {fileID: 1997728325}
+  - component: {fileID: 1997728330}
   m_Layer: 0
   m_Name: GameBoard
   m_TagString: Untagged
@@ -535,3 +537,32 @@ SceneRoots:
   - {fileID: 799798865}
   - {fileID: 3092368122000054901}
   - {fileID: 1997728326}
+--- !u!114 &1997728330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1997728324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac17c82c165414707aa95b6a0426c4ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RectWorld
+  width: 48
+  height: 27
+--- !u!114 &519420033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b1e7c3a9d2f4e08b6a14c7d3e9f0a52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FollowCamera
+  target: {fileID: 0}
+  world: {fileID: 0}
+  smoothTime: 0.15

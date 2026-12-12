@@ -20,4 +20,7 @@ public class FactionData : ScriptableObject
     [Min(0)] public int minimum = 5;
     [Min(1)] public int maximum = 80;
     [FormerlySerializedAs("vitesse")] public float speed = 1f;
+
+    [Header("Spawn")]
+    public Vector2 spawnCenter = new Vector2(0.5f, 0.5f); // 0..1 inside the area
 }

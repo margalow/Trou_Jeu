@@ -19,7 +19,8 @@ MonoBehaviour:
   masse: 1
   bonusVitesse: 0
   proie: {fileID: 0}
-  cible: 30
-  minimum: 5
-  maximum: 80
+  cible: 270
+  minimum: 45
+  maximum: 720
   vitesse: 1
+  spawnCenter: {x: 0.5, y: 0.8}

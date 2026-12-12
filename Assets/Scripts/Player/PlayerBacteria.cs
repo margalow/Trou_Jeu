@@ -32,7 +32,7 @@ public class PlayerBacteria : MonoBehaviour
     void Start()
     {
         if (factionManager == null)
-            factionManager = FindFirstObjectByType<FactionManager>();
+            factionManager = FindAnyObjectByType<FactionManager>();
         factionManager.Consumed += OnConsume;
     }
 
