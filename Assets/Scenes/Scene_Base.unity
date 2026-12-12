@@ -367,6 +367,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player_Bacteria
       objectReference: {fileID: 0}
+    - target: {fileID: 712331279455783591, guid: 63183ceb2512e4245bed1aaba526b66a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6406079543598110314, guid: 63183ceb2512e4245bed1aaba526b66a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -423,6 +427,7 @@ GameObject:
   - component: {fileID: 1997728326}
   - component: {fileID: 1997728325}
   - component: {fileID: 1997728330}
+  - component: {fileID: 1997728331}
   m_Layer: 0
   m_Name: GameBoard
   m_TagString: Untagged
@@ -528,6 +533,24 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 017021562a442284db1fda19c497eff6, type: 3}
+--- !u!1 &712331279455783591 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 712331279455783591, guid: 63183ceb2512e4245bed1aaba526b66a, type: 3}
+  m_PrefabInstance: {fileID: 799798865}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1997728330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1997728324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b1d7c0e9a3f4e28b6d4a1c2f8e70a93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameStarter
+  player: {fileID: 712331279455783591}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -537,7 +560,7 @@ SceneRoots:
   - {fileID: 799798865}
   - {fileID: 3092368122000054901}
   - {fileID: 1997728326}
---- !u!114 &1997728330
+--- !u!114 &1997728331
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -12,15 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9443a40b8337aae65a4b78856de2e2b4, type: 3}
   m_Name: Jaune
   m_EditorClassIdentifier: Assembly-CSharp::FactionData
-  couleur: {r: 1, g: 1, b: 0, a: 1}
-  forme: {fileID: -2413806693520163455, guid: d579d717bb824d4f5b5dd65519b8112a, type: 3}
-  son: {fileID: 0}
-  energie: 10
-  masse: 1
-  bonusVitesse: 0
-  proie: {fileID: 0}
-  cible: 270
-  minimum: 45
+  color: {r: 1, g: 1, b: 0, a: 1}
+  shape: {fileID: -2413806693520163455, guid: d579d717bb824d4f5b5dd65519b8112a, type: 3}
+  sound: {fileID: 0}
+  energy: 10
+  mass: 1
+  speedBonus: 0
+  prey: {fileID: 0}
+  target: 270
+  startPopulation: 20
+  minimum: 20
   maximum: 720
-  vitesse: 1
+  speed: 1
   spawnCenter: {x: 0.5, y: 0.8}

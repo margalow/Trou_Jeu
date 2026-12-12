@@ -53,7 +53,7 @@ public class FactionManager : MonoBehaviour
             if (f == null) { Debug.Log("  - Faction NULL"); continue; }
             alive[f] = new List<Entity>();
             remainders[f] = 0f;
-            for (int i = 0; i < f.target; i++) Spawn(f);
+            for (int i = 0; i < f.startPopulation; i++) Spawn(f);
             Debug.Log($"  - Faction {f.name} initialized: {alive[f].Count} entities created");
         }
     }
@@ -122,11 +122,23 @@ public class FactionManager : MonoBehaviour
     Vector2 SpawnPosition(FactionData f)
     {
         float s = spread / (1f + concentration * imbalance);
-        var relative = f.spawnCenter + new Vector2(Gauss(), Gauss()) * s;
-        // shortcut: clamp piles entities on the edge, resample if it shows
-        relative.x = Mathf.Clamp01(relative.x);
-        relative.y = Mathf.Clamp01(relative.y);
-        return world.PointAt(relative);
+        var members = alive[f];
+
+        // Anchor on a random living member: a zone with 2 members is picked twice as often as a zone with 1.
+        // With no member left, fall back to the fixed spawn center.
+        Vector2 anchor;
+        if (members.Count > 0)
+            anchor = members[UnityEngine.Random.Range(0, members.Count)].transform.position;
+        else
+            anchor = world.PointAt(f.spawnCenter);
+
+        // The spread is a fraction of the area: convert it to world units
+        Vector2 size = world.PointAt(Vector2.one) - world.PointAt(Vector2.zero);
+        var point = anchor + new Vector2(Gauss() * size.x, Gauss() * size.y) * s;
+
+        // Let the world keep the point inside (same as for moving entities)
+        var unusedDirection = Vector2.zero;
+        return world.Constrain(point, ref unusedDirection);
     }
 
     // Box-Muller: Unity has no gaussian random
