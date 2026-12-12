@@ -8,6 +8,10 @@ public class RectWorld : World
         Random.Range(area.xMin, area.xMax),
         Random.Range(area.yMin, area.yMax));
 
+    public override Vector2 PointAt(Vector2 relative) => new(
+        area.xMin + relative.x * area.width,
+        area.yMin + relative.y * area.height);
+
     public override bool Contains(Vector2 point) => area.Contains(point);
 
     public override Vector2 Constrain(Vector2 point, ref Vector2 direction)

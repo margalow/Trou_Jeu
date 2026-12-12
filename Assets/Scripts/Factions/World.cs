@@ -5,6 +5,8 @@ using UnityEngine;
 public abstract class World : MonoBehaviour
 {
     public abstract Vector2 RandomPoint();
+    // Maps a relative position (0..1 on each axis, bottom-left to top-right) to a point in the world
+    public abstract Vector2 PointAt(Vector2 relative);
     public abstract bool Contains(Vector2 point);
 
     // Returns a position inside the world and reflects the direction if an edge was hit
