@@ -10,6 +10,7 @@ public class BacteriaMovement : MonoBehaviour
 
     private Rigidbody2D body;
     private Camera mainCamera;
+    private World world;
     private Vector2 target;
 
     private float speedMultiplier = 1f;
@@ -21,6 +22,7 @@ public class BacteriaMovement : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
         body.gravityScale = 0f;
         mainCamera = Camera.main;
+        world = FindAnyObjectByType<World>();
         target = body.position;
     }
 
@@ -38,6 +40,13 @@ public class BacteriaMovement : MonoBehaviour
     {
         if (Time.frameCount % 30 == 0)
             Debug.Log($"[BactMove] mouse={(Mouse.current != null ? Mouse.current.position.ReadValue().ToString() : "NULL")} target={target} pos={body.position} vel={body.linearVelocity} bodyType={body.bodyType} sim={body.simulated} ts={Time.timeScale} cam={(mainCamera != null ? mainCamera.name : "NULL")}");
+
+        // The player stops at the world edge (the direction reflected by Constrain is not used)
+        if (world != null)
+        {
+            Vector2 unused = Vector2.zero;
+            body.position = world.Constrain(body.position, ref unused);
+        }
 
         Vector2 offset = target - body.position;
         float distance = offset.magnitude;
