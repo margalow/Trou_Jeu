@@ -981,16 +981,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a4eb0de8e35101886b9960e8f9fd64c2, type: 2}
   - {fileID: 11400000, guid: 5a970fd57a981fd0f8ea8c1a88729f3d, type: 2}
   world: {fileID: 0}
-  interval: 10
+  interval: 15
   birthDistance: 0.02
   burstMaterial: {fileID: 0}
   burstCount: 12
   burstSpeed: 3
-  consumeSound: {fileID: 0}
+  consumeSound: {fileID: 8300000, guid: e5a7bd4ee99c1ee98afbe3a44c3b28e6, type: 3}
   logTicks: 1
-  showGraph: 1
-  maxSamples: 120
-  graphSize: {x: 300, y: 150}
   spread: 0.3
   concentration: 4
 --- !u!4 &1997728326
