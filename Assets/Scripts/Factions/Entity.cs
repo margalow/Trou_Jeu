@@ -4,12 +4,14 @@ using UnityEngine;
 public class Entity : MonoBehaviour
 {
     [SerializeField] SpriteRenderer background; // fond teinté par la couleur de la faction
+    [SerializeField] Transform art; // visuel qui tourne lentement sur lui-même
 
     public FactionData Faction { get; private set; }
 
     World world;
     Vector2 direction;
     float nextTurnTime;
+    float spin, spinTarget, nextSpinTime; // degrés par seconde
 
     public void Init(FactionData faction, World world)
     {
@@ -25,6 +27,14 @@ public class Entity : MonoBehaviour
     void Update()
     {
         if (Faction == null || world == null) return;
+
+        if (Time.time >= nextSpinTime)
+        {
+            spinTarget = Random.Range(10f, 40f) * (Random.value < 0.5f ? -1f : 1f);
+            nextSpinTime = Time.time + Random.Range(1f, 3f);
+        }
+        spin = Mathf.MoveTowards(spin, spinTarget, 60f * Time.deltaTime); // changement de sens en douceur
+        art.Rotate(0f, 0f, spin * Time.deltaTime);
 
         if (Time.time >= nextTurnTime)
         {
