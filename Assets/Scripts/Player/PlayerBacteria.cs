@@ -74,10 +74,8 @@ public class PlayerBacteria : MonoBehaviour
         TimeLeft -= Time.deltaTime;
         if (TimeLeft > 0f) return;
 
-        if (EatenThisCycle >= CurrentQuota)
-            StartNextCycle();
-        else
-            GameOver();
+        // Time ran out: the quota is checked on every meal, so reaching this point means starvation
+        GameOver();
     }
 
     void OnTriggerStay2D(Collider2D collision)
@@ -96,6 +94,10 @@ public class PlayerBacteria : MonoBehaviour
         movement.SetSpeedMultiplier(Mathf.Pow(1.05f, transform.localScale.x));
         sprite.color = Color.Lerp(sprite.color, faction.color, 0.1f);
         OnEaten?.Invoke(EatenThisCycle, CurrentQuota);
+
+        // Quota reached: start the next cycle right away, which resets the timer
+        if (EatenThisCycle >= CurrentQuota)
+            StartNextCycle();
     }
 
     void StartNextCycle()
