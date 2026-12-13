@@ -87,7 +87,8 @@ public class UIManager : MonoBehaviour
 
         int rank = Leaderboard.Submit(survivalTime);
 
-        Transform label = FindDeep(gameOver.transform, "Txt_Leaderboard");
+        // Txt_Score is the body text of the Leaderboard prefab
+        Transform label = FindDeep(gameOver.transform, "Txt_Score");
         if (label != null && label.TryGetComponent(out TMP_Text text))
             text.text = BuildLeaderboardText(survivalTime, rank);
     }
