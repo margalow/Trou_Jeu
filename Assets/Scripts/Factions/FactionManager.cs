@@ -249,7 +249,15 @@ public class FactionManager : MonoBehaviour
             }
         }
         else
-            point = anchor + new Vector2(Gauss() * size.x, Gauss() * size.y) * s;
+        {
+            // Resample rather than clamp: clamping would pile entities up on the borders and corners
+            point = anchor;
+            for (int attempt = 0; attempt < 16; attempt++)
+            {
+                point = anchor + new Vector2(Gauss() * size.x, Gauss() * size.y) * s;
+                if (world.Contains(point)) break;
+            }
+        }
 
         // Let the world keep the point inside (same as for moving entities)
         var unusedDirection = Vector2.zero;

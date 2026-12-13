@@ -35,8 +35,9 @@ public class RectWorld : World
 
     public override Vector2 Constrain(Vector2 point, ref Vector2 direction)
     {
-        if (point.x < area.xMin || point.x > area.xMax) direction.x = -direction.x;
-        if (point.y < area.yMin || point.y > area.yMax) direction.y = -direction.y;
+        // Only reflect when heading outward, so an entity never flips back and forth on the edge
+        if ((point.x < area.xMin && direction.x < 0f) || (point.x > area.xMax && direction.x > 0f)) direction.x = -direction.x;
+        if ((point.y < area.yMin && direction.y < 0f) || (point.y > area.yMax && direction.y > 0f)) direction.y = -direction.y;
 
         return new Vector2(
             Mathf.Clamp(point.x, area.xMin, area.xMax),
