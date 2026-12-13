@@ -120,7 +120,9 @@ public class JellyBlob : MonoBehaviour
         if (pressed)
             for (int i = 0; i < points; i++) v[i] -= radius * squishImpulse * 60f;
 
+        // Paused (timeScale 0): dt = 0 would make Step divide 0 by 0 (NaN) and corrupt the mesh for good
         float dt = Mathf.Min(Time.deltaTime, 1f / 30f);
+        if (dt <= 0f) return;
         const int sub = 3;
         for (int s = 0; s < sub; s++) Step(dt / sub);
 
