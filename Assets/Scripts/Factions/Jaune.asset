@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9443a40b8337aae65a4b78856de2e2b4, type: 3}
   m_Name: Jaune
   m_EditorClassIdentifier: Assembly-CSharp::FactionData
-  color: {r: 1, g: 1, b: 0, a: 1}
-  shape: {fileID: -2413806693520163455, guid: d579d717bb824d4f5b5dd65519b8112a, type: 3}
+  color: {r: 0.627451, g: 0.9411765, b: 0.5529412, a: 1}
+  shape: {fileID: 0}
   sound: {fileID: 0}
   mass: 1
   speedBonus: 0

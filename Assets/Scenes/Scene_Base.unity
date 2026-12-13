@@ -986,7 +986,7 @@ MonoBehaviour:
   burstMaterial: {fileID: 0}
   burstCount: 12
   burstSpeed: 3
-  consumeSound: {fileID: 0}
+  consumeSound: {fileID: 8300000, guid: e5a7bd4ee99c1ee98afbe3a44c3b28e6, type: 3}
   logTicks: 1
   spread: 0.3
   concentration: 4
