@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Jaune
   m_EditorClassIdentifier: Assembly-CSharp::FactionData
   color: {r: 1, g: 1, b: 0, a: 1}
-  shape: {fileID: -2413806693520163455, guid: d579d717bb824d4f5b5dd65519b8112a, type: 3}
+  shape: {fileID: 0}
   sound: {fileID: 0}
   mass: 1
   speedBonus: 0
