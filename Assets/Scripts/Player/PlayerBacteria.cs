@@ -118,16 +118,6 @@ public class PlayerBacteria : MonoBehaviour
         OnCycleStarted?.Invoke(CycleCount, CurrentQuota);
     }
 
-    // Placeholder display of the hunger quota (the real UI can subscribe to OnEaten / OnCycleStarted instead)
-    void OnGUI()
-    {
-        bool done = EatenThisCycle >= CurrentQuota;
-        var style = new GUIStyle(GUI.skin.label) { fontSize = 28, alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
-        style.normal.textColor = done ? Color.green : (TimeLeft < dangerTime ? Color.red : Color.white);
-        GUI.Label(new Rect(0f, Screen.height - 60f, Screen.width, 50f),
-            $"Eat {EatenThisCycle:0.#} / {CurrentQuota}   -   {Mathf.Max(0f, TimeLeft):0.0}s   (cycle {CycleCount + 1})   -   Score {Score}", style);
-    }
-
     void GameOver()
     {
         Debug.Log($"GAME OVER - Starved! (cycle {CycleCount}, ate {EatenThisCycle}/{CurrentQuota}, score {Score}, time {SurvivalTime:0.0}s)");
