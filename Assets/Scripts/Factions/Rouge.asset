@@ -18,8 +18,8 @@ MonoBehaviour:
   mass: 1
   speedBonus: 0
   prey: {fileID: 0}
-  target: 60
-  startPopulation: 60
+  target: 50
+  startPopulation: 50
   minimum: 0
   maximum: 720
   spawnRate: 2
