@@ -19,7 +19,7 @@ public class PlayerBacteria : MonoBehaviour
 
     [Header("Score")]
     [Tooltip("Points per eaten entity, the same for every faction")]
-    [SerializeField] int pointsPerEntity = 10;
+    [SerializeField] int pointsPerEntity = 1;
 
     [Header("Hunger")]
     [Tooltip("Duration (s) of a cycle")]
@@ -39,7 +39,7 @@ public class PlayerBacteria : MonoBehaviour
     int consumedCount;
 
     public int CurrentQuota { get; private set; }
-    public float EatenThisCycle { get; private set; } // sum of the energy of what was eaten this cycle
+    public float EatenThisCycle { get; private set; } // number of entities eaten this cycle
     public float TimeLeft { get; private set; }
     public int CycleCount { get; private set; }
     public int Score { get; private set; } // total points of everything eaten
@@ -89,7 +89,7 @@ public class PlayerBacteria : MonoBehaviour
     void OnConsume(FactionData faction)
     {
         Score += pointsPerEntity;
-        EatenThisCycle += faction.energy; // a rare faction can count for more than one entity
+        EatenThisCycle++; // every entity counts as one, whatever its faction
         consumedCount++;
         if (consumedCount % Mathf.Max(1, consumptionsPerGrowth) == 0)
             transform.localScale += new Vector3(growthStep, growthStep, 0f);
