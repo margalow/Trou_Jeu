@@ -37,6 +37,7 @@ public class FactionManager : MonoBehaviour
     readonly Dictionary<FactionData, int> eatenThisTick = new();       // what the player ate since the last tick
     Vector2 areaSize;                    // world size, computed once
     float timer;
+    int tickCount;
     float imbalance; // mean distance of the population ratios to 1, set by Balance()
 
     void Awake()
@@ -83,24 +84,37 @@ public class FactionManager : MonoBehaviour
         pool.Push(e);
     }
 
-    // For each faction X: if the player ate more than X.ceiling this tick,
+    // For each faction X: if the player ate X.ceiling or more this tick,
     // every OTHER faction Y loses (number of Y alive * X.rate) entities.
     // Example: eatenRed > redCeiling -> yellowKilled = yellowAlive * redRate, blueKilled = blueAlive * redRate
     void ApplyPressure()
     {
         // Step 1: decide how many die in each faction, using the populations as they are now
         var toKill = new Dictionary<FactionData, int>();
+        var summary = new List<string>();
+        var details = new Dictionary<FactionData, List<string>>(); // computation of each kill, for the debug log
         foreach (var x in factions)
         {
-            if (x == null || eatenThisTick.GetValueOrDefault(x) <= x.ceiling) continue;
+            if (x == null) continue;
+            int eaten = eatenThisTick.GetValueOrDefault(x);
+            if (logTicks) summary.Add($"{x.name} eaten {eaten}/ceiling {x.ceiling} -> {(Reached(x, eaten) ? "PRESSURE" : "ok")}");
+            if (!Reached(x, eaten)) continue;
 
             foreach (var y in factions)
             {
                 if (y == null || y == x) continue;
-                toKill[y] = toKill.GetValueOrDefault(y) + Mathf.RoundToInt(alive[y].Count * x.rate);
+                int killed = Mathf.RoundToInt(alive[y].Count * x.rate);
+                toKill[y] = toKill.GetValueOrDefault(y) + killed;
+                if (logTicks)
+                {
+                    if (!details.ContainsKey(y)) details[y] = new List<string>();
+                    details[y].Add($"{x.name} eaten {eaten} >= ceiling {x.ceiling}: {alive[y].Count} alive * rate {x.rate} = {killed}");
+                }
             }
         }
         eatenThisTick.Clear();
+        tickCount++;
+        if (logTicks) Debug.Log($"[Tick #{tickCount}] over-eating: {string.Join(" | ", summary)}");
 
         // Step 2: kill them
         foreach (var (y, kills) in toKill)
@@ -113,9 +127,13 @@ public class FactionManager : MonoBehaviour
                 members.RemoveAt(index);
                 Recycle(victim); // not Consumed: the player gets nothing from these
             }
-            if (logTicks && kills > 0) Debug.Log($"[Tick] {y.name}: {kills} killed by over-eating");
+            if (logTicks && kills > 0)
+                Debug.Log($"[Tick #{tickCount}] {y.name}: {kills} killed by over-eating ({string.Join(" + ", details[y])}), {members.Count} left");
         }
     }
+
+    // the ceiling counts as hit when the player ate at least that many (and at least one) in the tick
+    static bool Reached(FactionData x, int eaten) => eaten > 0 && eaten >= x.ceiling;
 
     float Ratio(FactionData f) => (float)alive[f].Count / f.target;
 
