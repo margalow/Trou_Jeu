@@ -29,11 +29,6 @@ public class FactionManager : MonoBehaviour
     [Header("Debug")]
     [SerializeField] bool logTicks = true;       // log population, spawns and removals of each faction at every tick
 
-    [SerializeField] bool showGraph = true;      // live graph of the populations (top right)
-    [Min(2)]
-    [SerializeField] int maxSamples = 120;       // ticks kept in the graph
-    [SerializeField] Vector2 graphSize = new Vector2(300f, 150f);
-
     [Header("Spawn")]
     [SerializeField] float spread = 0.3f;        // std deviation around the faction center, fraction of the area, when balanced
     [Min(0f)]
@@ -43,7 +38,6 @@ public class FactionManager : MonoBehaviour
     public event Action<FactionData> Consumed;
 
     readonly Dictionary<FactionData, List<Entity>> alive = new();
-    readonly Dictionary<FactionData, List<int>> history = new(); // population at each tick, for the graph
     readonly Stack<Entity> pool = new(); // consumed entities waiting to be reused
     readonly Dictionary<FactionData, int> eatenThisTick = new();       // what the player ate since the last tick
     Vector2 areaSize;                    // world size, computed once
@@ -76,7 +70,6 @@ public class FactionManager : MonoBehaviour
             alive[f] = new List<Entity>();
             eatenThisTick[f] = 0;
             for (int i = 0; i < f.startPopulation; i++) Spawn(f);
-            history[f] = new List<int> { alive[f].Count };
             Debug.Log($"  - Faction {f.name} initialized: {alive[f].Count} entities created");
         }
     }
@@ -204,10 +197,6 @@ public class FactionManager : MonoBehaviour
                 string where = spawnedCount > 0 ? " at " + string.Join(", ", spawned.ConvertAll(p => p.ToString("F1"))) : "";
                 Debug.Log($"[Tick] {f.name}: {alive[f].Count} alive (+{spawnedCount} spawned{where})");
             }
-
-            var samples = history[f];
-            samples.Add(alive[f].Count);
-            if (samples.Count > maxSamples) samples.RemoveAt(0);
         }
     }
 
@@ -270,56 +259,4 @@ public class FactionManager : MonoBehaviour
     // Box-Muller: Unity has no gaussian random
     static float Gauss() =>
         Mathf.Sqrt(-2f * Mathf.Log(1f - UnityEngine.Random.value)) * Mathf.Cos(2f * Mathf.PI * UnityEngine.Random.value);
-
-    // Debug display of the populations
-    void OnGUI()
-    {
-        int y = 10;
-        foreach (var f in factions)
-        {
-            if (f == null || !alive.ContainsKey(f)) continue;
-            GUI.Label(new Rect(10, y, 300, 20), $"{f.name} : {alive[f].Count} / {f.target}");
-            y += 20;
-        }
-
-        if (showGraph) DrawGraph();
-    }
-
-    // One line per faction (its color), a faint horizontal line at its target, newest tick on the right
-    void DrawGraph()
-    {
-        var area = new Rect(Screen.width - graphSize.x - 10f, 10f, graphSize.x, graphSize.y);
-        GUI.color = new Color(0f, 0f, 0f, 0.5f);
-        GUI.DrawTexture(area, Texture2D.whiteTexture);
-
-        float top = 1f;
-        foreach (var f in factions)
-        {
-            if (f == null || !history.ContainsKey(f)) continue;
-            top = Mathf.Max(top, f.target);
-            foreach (int v in history[f]) top = Mathf.Max(top, v);
-        }
-        top *= 1.1f;
-
-        float step = area.width / (maxSamples - 1);
-        foreach (var f in factions)
-        {
-            if (f == null || !history.ContainsKey(f)) continue;
-
-            GUI.color = new Color(f.color.r, f.color.g, f.color.b, 0.3f);
-            float targetY = area.yMax - area.height * f.target / top;
-            GUI.DrawTexture(new Rect(area.x, targetY, area.width, 1f), Texture2D.whiteTexture);
-
-            GUI.color = f.color;
-            var samples = history[f];
-            for (int i = 1; i < samples.Count; i++)
-            {
-                float y0 = area.yMax - area.height * samples[i - 1] / top;
-                float y1 = area.yMax - area.height * samples[i] / top;
-                float x = area.x + (maxSamples - samples.Count + i) * step;
-                GUI.DrawTexture(new Rect(x, Mathf.Min(y0, y1), Mathf.Max(step, 2f), Mathf.Abs(y1 - y0) + 2f), Texture2D.whiteTexture);
-            }
-        }
-        GUI.color = Color.white;
-    }
 }
