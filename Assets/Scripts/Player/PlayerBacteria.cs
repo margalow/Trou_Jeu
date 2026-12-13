@@ -45,6 +45,7 @@ public class PlayerBacteria : MonoBehaviour
     public float TimeLeft { get; private set; }
     public int CycleCount { get; private set; }
     public int Score { get; private set; } // total points of everything eaten
+    public float SurvivalTime { get; private set; } // seconds since the player was enabled
     /// <summary>0 = safe, rising to 1 when the cycle ends with the quota not reached</summary>
     public float DangerLevel => EatenThisCycle >= CurrentQuota ? 0f : 1f - Mathf.Clamp01(TimeLeft / dangerTime);
 
@@ -52,8 +53,8 @@ public class PlayerBacteria : MonoBehaviour
     public event Action<float, int> OnEaten;
     /// <summary>A new cycle started (cycle number, quota) - for the UI</summary>
     public event Action<int, int> OnCycleStarted;
-    /// <summary>The bacteria starved (final score) - for the UI. Without subscribers the scene is reloaded.</summary>
-    public event Action<int> OnGameOver;
+    /// <summary>The bacteria starved (final score, survival time in s) - for the UI. Without subscribers the scene is reloaded.</summary>
+    public event Action<int, float> OnGameOver;
 
     void Awake()
     {
@@ -77,6 +78,7 @@ public class PlayerBacteria : MonoBehaviour
 
     void Update()
     {
+        SurvivalTime += Time.deltaTime;
         TimeLeft -= Time.deltaTime;
         if (TimeLeft > 0f) return;
 
@@ -128,11 +130,11 @@ public class PlayerBacteria : MonoBehaviour
 
     void GameOver()
     {
-        Debug.Log($"GAME OVER - Starved! (cycle {CycleCount}, ate {EatenThisCycle}/{CurrentQuota}, score {Score})");
+        Debug.Log($"GAME OVER - Starved! (cycle {CycleCount}, ate {EatenThisCycle}/{CurrentQuota}, score {Score}, time {SurvivalTime:0.0}s)");
         if (OnGameOver != null)
         {
             enabled = false; // stop the hunger timer, the UI handles what comes next
-            OnGameOver.Invoke(Score);
+            OnGameOver.Invoke(Score, SurvivalTime);
             return;
         }
         Time.timeScale = 1f;
