@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 165043372281477312}
   - component: {fileID: 6976445483630564385}
   m_Layer: 0
-  m_Name: T_Bacteria_BG
+  m_Name: T_Bacteria_Line
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -136,7 +136,7 @@ GameObject:
   - component: {fileID: 7395688405795310084}
   - component: {fileID: 6084277438281243069}
   m_Layer: 0
-  m_Name: T_Bacteria_Line
+  m_Name: T_Bacteria_BG
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
