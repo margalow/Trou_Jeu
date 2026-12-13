@@ -80,14 +80,30 @@ public class UIManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    void OnPlayerGameOver(int score)
+    void OnPlayerGameOver(int score, float survivalTime)
     {
         Time.timeScale = 0f;
         Show(gameOver);
 
+        int rank = Leaderboard.Submit(survivalTime);
+
         Transform label = FindDeep(gameOver.transform, "Txt_Leaderboard");
         if (label != null && label.TryGetComponent(out TMP_Text text))
-            text.text = $"Score: {score}";
+            text.text = BuildLeaderboardText(survivalTime, rank);
+    }
+
+    static string BuildLeaderboardText(float time, int rank)
+    {
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine($"Time: {Leaderboard.FormatTime(time)}");
+        sb.AppendLine();
+        var entries = Leaderboard.Load();
+        for (int i = 0; i < entries.Count; i++)
+        {
+            string line = $"{i + 1}. {Leaderboard.FormatTime(entries[i].time)}";
+            sb.AppendLine(i == rank ? $"<color=#FFD54A>{line}  <  you</color>" : line);
+        }
+        return sb.ToString();
     }
 
     void OnBackToMenu()

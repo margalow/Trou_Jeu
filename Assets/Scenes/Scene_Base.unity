@@ -805,6 +805,7 @@ MonoBehaviour:
   world: {fileID: 0}
   interval: 10
   birthDistance: 0.02
+  consumeSound: {fileID: 8300000, guid: e5a7bd4ee99c1ee98afbe3a44c3b28e6, type: 3}
   logTicks: 1
   showGraph: 1
   maxSamples: 120
