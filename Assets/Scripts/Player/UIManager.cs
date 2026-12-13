@@ -1,0 +1,127 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+/// <summary>
+/// Drives the UI prefabs (Assets/UI): main menu, HUD, pause and game over.
+/// Buttons are found by name inside each canvas, so only the 4 canvases and the player need to be assigned.
+/// </summary>
+public class UIManager : MonoBehaviour
+{
+    [Header("Canvases (scene instances of the Assets/UI prefabs)")]
+    [SerializeField] GameObject menuHome;
+    [SerializeField] GameObject hud;
+    [SerializeField] GameObject pause;
+    [SerializeField] GameObject gameOver;
+
+    [Header("Game")]
+    [Tooltip("The player, disabled in the scene until Play is pressed")]
+    [SerializeField] PlayerBacteria player;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    static void ProbeAfterSceneLoad()
+    {
+        // Diagnostic: proves the class is compiled, and tells whether the scene has a UIManager component
+        Debug.Log($"UIManager probe: {FindObjectsByType<UIManager>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length} component(s) in the scene");
+    }
+
+    void Awake()
+    {
+        Debug.Log("UIManager.Awake() start");
+        // The player starts inactive: include inactive objects when looking for it
+        if (player == null) player = FindAnyObjectByType<PlayerBacteria>(FindObjectsInactive.Include);
+        if (player == null) Debug.LogError("UIManager: no PlayerBacteria found, assign it in the Inspector");
+
+        // The scene can leave the player active: it must wait for Play
+        if (player != null) player.gameObject.SetActive(false);
+
+        Bind(menuHome, "Button_Play", OnPlay);
+        Bind(hud, "Button_Pause", OnPause);
+        Bind(pause, "Button_Resume", OnResume);
+        Bind(pause, "Button_Exit", OnExit);
+        Bind(gameOver, "Button_Menu", OnBackToMenu);
+
+        // The player is inactive at start, so subscribe to it when it becomes available (see OnPlay)
+        Show(menuHome);
+        Time.timeScale = 1f;
+        Debug.Log($"UIManager.Awake(): menu={menuHome.name} active={menuHome.activeSelf}, gameOver={gameOver.name} active={gameOver.activeSelf}, player={(player != null ? player.name : "NULL")}");
+    }
+
+    void OnDestroy()
+    {
+        if (player != null) player.OnGameOver -= OnPlayerGameOver;
+        Time.timeScale = 1f;
+    }
+
+    void OnPlay()
+    {
+        Show(hud); // first, so the menu closes even if the player is missing
+        if (player == null) return;
+        player.OnGameOver += OnPlayerGameOver;
+        player.gameObject.SetActive(true);
+    }
+
+    void OnPause()
+    {
+        Time.timeScale = 0f;
+        pause.SetActive(true);
+    }
+
+    void OnResume()
+    {
+        Time.timeScale = 1f;
+        pause.SetActive(false);
+    }
+
+    void OnExit()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    void OnPlayerGameOver(int score)
+    {
+        Time.timeScale = 0f;
+        Show(gameOver);
+
+        Transform label = FindDeep(gameOver.transform, "Txt_Leaderboard");
+        if (label != null && label.TryGetComponent(out TMP_Text text))
+            text.text = $"Score: {score}";
+    }
+
+    void OnBackToMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    /// <summary>Shows only the given canvas, hides the other ones.</summary>
+    void Show(GameObject target)
+    {
+        menuHome.SetActive(target == menuHome);
+        hud.SetActive(target == hud);
+        pause.SetActive(false);
+        gameOver.SetActive(target == gameOver);
+    }
+
+    static void Bind(GameObject canvas, string buttonName, UnityEngine.Events.UnityAction action)
+    {
+        Transform t = FindDeep(canvas.transform, buttonName);
+        if (t != null && t.TryGetComponent(out Button button))
+            button.onClick.AddListener(action);
+        else
+            Debug.LogWarning($"UIManager: button '{buttonName}' not found in '{canvas.name}'");
+    }
+
+    static Transform FindDeep(Transform root, string childName)
+    {
+        foreach (Transform child in root)
+        {
+            if (child.name == childName) return child;
+            Transform found = FindDeep(child, childName);
+            if (found != null) return found;
+        }
+        return null;
+    }
+}

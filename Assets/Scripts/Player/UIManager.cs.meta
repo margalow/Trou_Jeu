@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: bb90a53a39819408699d35b271de5fb1
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - menuHome: {instanceID: 0}
+  - hud: {instanceID: 0}
+  - pause: {instanceID: 0}
+  - gameOver: {instanceID: 0}
+  - player: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

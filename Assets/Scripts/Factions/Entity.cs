@@ -17,7 +17,13 @@ public class Entity : MonoBehaviour
     {
         Faction = faction;
         this.world = world;
-        background.color = faction.color;
+
+        // The prefab reference is lost whenever Art_Bacteria is restructured: look the tinted sprite up by name
+        if (background == null && art != null)
+            foreach (var sr in art.GetComponentsInChildren<SpriteRenderer>(true))
+                if (sr.name == "T_Bacteria_BG") { background = sr; break; }
+        if (background == null) Debug.LogWarning("Entity: no background SpriteRenderer found (expected T_Bacteria_BG under art)", this);
+        if (background != null) background.color = faction.color;
 
         var spriteRenderer = GetComponent<SpriteRenderer>();
         spriteRenderer.color = faction.color;
