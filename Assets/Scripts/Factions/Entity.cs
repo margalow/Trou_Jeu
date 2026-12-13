@@ -3,6 +3,8 @@ using UnityEngine;
 [RequireComponent(typeof(SpriteRenderer), typeof(CircleCollider2D))]
 public class Entity : MonoBehaviour
 {
+    [SerializeField] SpriteRenderer background; // fond teinté par la couleur de la faction
+
     public FactionData Faction { get; private set; }
 
     World world;
@@ -13,6 +15,7 @@ public class Entity : MonoBehaviour
     {
         Faction = faction;
         this.world = world;
+        background.color = faction.color;
 
         var spriteRenderer = GetComponent<SpriteRenderer>();
         spriteRenderer.color = faction.color;

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Rouge
   m_EditorClassIdentifier: Assembly-CSharp::FactionData
   color: {r: 1, g: 0, b: 0, a: 1}
-  shape: {fileID: -2413806693520163455, guid: d579d717bb824d4f5b5dd65519b8112a, type: 3}
+  shape: {fileID: 0}
   sound: {fileID: 0}
   energy: 1
   mass: 1
@@ -23,6 +23,7 @@ MonoBehaviour:
   startPopulation: 40
   minimum: 0
   maximum: 720
+  spawnRate: 2
   speed: 0.05
   ceiling: 5
   rate: 0.3
