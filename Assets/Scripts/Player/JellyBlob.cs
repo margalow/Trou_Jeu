@@ -154,8 +154,8 @@ public class JellyBlob : MonoBehaviour
         Vector2 vd = sp > 0.01f ? vel / sp : Vector2.zero;
         float stretch = Mathf.Min(sp / (radius * 14f), .6f) * stretchAmount;
 
-        // Bulge toward the mouse, relative to the fixed anchor
-        Vector2 toMouse = target - anchor;
+        // Bulge toward the mouse, relative to the player position
+        Vector2 toMouse = target - (Vector2)transform.position;
         float dist = toMouse.magnitude;
         Vector2 pd = dist > 0.001f ? toMouse / dist : Vector2.zero;
         float pull = Mathf.Clamp01(dist / (radius * maxPullDistance)) * pullAmount;
@@ -188,9 +188,10 @@ public class JellyBlob : MonoBehaviour
     {
         int N = points;
 
-        // Drawn around the anchor, with a small slide toward the simulated position
-        Vector2 offset = Vector2.ClampMagnitude((pos - anchor) * drift, radius * 0.8f);
-        Vector3 center = new Vector3(anchor.x + offset.x, anchor.y + offset.y, 0);
+        // Drawn around the player's real position, with a small slide toward the simulated position
+        Vector2 body = transform.position;
+        Vector2 offset = Vector2.ClampMagnitude((pos - body) * drift, radius * 0.8f);
+        Vector3 center = new Vector3(body.x + offset.x, body.y + offset.y, 0);
 
         verts[0] = transform.InverseTransformPoint(center);
         for (int i = 0; i < N; i++)
