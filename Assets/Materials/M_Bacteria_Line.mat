@@ -84,6 +84,8 @@ Material:
     m_Ints: []
     m_Floats:
     - _EnableExternalAlpha: 0
+    - _Noise: 0.95
+    - _Noise_Power: 0.8
     - _QueueControl: 0
     - _QueueOffset: 5
     - _ScreenSpaceReflectionsContributeTransparent: 1
