@@ -37,6 +37,8 @@ public class PlayerBacteria : MonoBehaviour
     CircleCollider2D col;
     SpriteRenderer sprite;
     BacteriaMovement movement;
+    JellyBlob blob;
+    float blobBaseRadius;
     float currentInterval;
     int consumedCount;
 
@@ -62,6 +64,10 @@ public class PlayerBacteria : MonoBehaviour
         sprite = GetComponentInChildren<SpriteRenderer>();
         movement = GetComponent<BacteriaMovement>();
         col.isTrigger = true;
+
+        // The jelly mesh is built in world space, so scaling the transform doesn't change how big it looks
+        blob = GetComponentInChildren<JellyBlob>();
+        if (blob != null) blobBaseRadius = blob.radius;
 
         currentInterval = interval;
         CurrentQuota = startingQuota;
@@ -98,7 +104,11 @@ public class PlayerBacteria : MonoBehaviour
         EatenThisCycle++; // every entity counts as one, whatever its faction
         consumedCount++;
         if (consumedCount % Mathf.Max(1, consumptionsPerGrowth) == 0)
+        {
             transform.localScale += new Vector3(growthStep, growthStep, 0f);
+            // Same relative growth as the scale, so the visual matches the collider
+            if (blob != null) blob.Grow(growthStep * blobBaseRadius);
+        }
         movement.SetSpeedMultiplier(Mathf.Pow(1.05f, transform.localScale.x));
         sprite.color = Color.Lerp(sprite.color, faction.color, 0.1f);
         OnEaten?.Invoke(EatenThisCycle, CurrentQuota);
@@ -116,16 +126,6 @@ public class PlayerBacteria : MonoBehaviour
         currentInterval = Mathf.Max(minInterval, currentInterval - intervalDecreasePerCycle);
         TimeLeft = currentInterval;
         OnCycleStarted?.Invoke(CycleCount, CurrentQuota);
-    }
-
-    // Placeholder display of the hunger quota (the real UI can subscribe to OnEaten / OnCycleStarted instead)
-    void OnGUI()
-    {
-        bool done = EatenThisCycle >= CurrentQuota;
-        var style = new GUIStyle(GUI.skin.label) { fontSize = 28, alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
-        style.normal.textColor = done ? Color.green : (TimeLeft < dangerTime ? Color.red : Color.white);
-        GUI.Label(new Rect(0f, Screen.height - 60f, Screen.width, 50f),
-            $"Eat {EatenThisCycle:0.#} / {CurrentQuota}   -   {Mathf.Max(0f, TimeLeft):0.0}s   (cycle {CycleCount + 1})   -   Score {Score}", style);
     }
 
     void GameOver()

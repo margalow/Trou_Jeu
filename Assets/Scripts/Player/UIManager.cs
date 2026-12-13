@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -54,6 +55,16 @@ public class UIManager : MonoBehaviour
         Time.timeScale = 1f;
     }
 
+    void Update()
+    {
+        // Escape toggles pause, only while playing (HUD visible, game over not shown)
+        var keyboard = Keyboard.current;
+        if (keyboard == null || !keyboard.escapeKey.wasPressedThisFrame) return;
+
+        if (pause.activeSelf) OnResume();
+        else if (hud.activeSelf) OnPause();
+    }
+
     void OnPlay()
     {
         Show(hud); // first, so the menu closes even if the player is missing
@@ -87,7 +98,8 @@ public class UIManager : MonoBehaviour
 
         int rank = Leaderboard.Submit(survivalTime);
 
-        Transform label = FindDeep(gameOver.transform, "Txt_Leaderboard");
+        // Txt_Score is the body text of the Leaderboard prefab
+        Transform label = FindDeep(gameOver.transform, "Txt_Score");
         if (label != null && label.TryGetComponent(out TMP_Text text))
             text.text = BuildLeaderboardText(survivalTime, rank);
     }
