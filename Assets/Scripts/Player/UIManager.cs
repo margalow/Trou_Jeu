@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -52,6 +53,16 @@ public class UIManager : MonoBehaviour
     {
         if (player != null) player.OnGameOver -= OnPlayerGameOver;
         Time.timeScale = 1f;
+    }
+
+    void Update()
+    {
+        // Escape toggles pause, only while playing (HUD visible, game over not shown)
+        var keyboard = Keyboard.current;
+        if (keyboard == null || !keyboard.escapeKey.wasPressedThisFrame) return;
+
+        if (pause.activeSelf) OnResume();
+        else if (hud.activeSelf) OnPause();
     }
 
     void OnPlay()
