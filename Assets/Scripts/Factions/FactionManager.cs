@@ -15,9 +15,9 @@ public class FactionManager : MonoBehaviour
     [Min(0f)]
     [SerializeField] float birthRate = 0.2f;   // births per individual per tick when there is plenty of room
     [Min(0f)]
-    [SerializeField] float deathRate = 0.1f;   // natural deaths per individual per tick (must stay below birthRate)
-    [Min(0f)]
     [SerializeField] float mateRadius = 0.1f;  // two entities closer than this (fraction of the area) are on the same island; a lone entity is sterile
+    [Min(0f)]
+    [SerializeField] float birthDistance = 0.02f; // a newborn appears between half this and this distance from its parent, as a fraction of the area
 
     [Header("Debug")]
     [SerializeField] bool logTicks = true;       // log population, spawns and removals of each faction at every tick
@@ -36,7 +36,6 @@ public class FactionManager : MonoBehaviour
     public event Action<FactionData> Consumed;
 
     readonly Dictionary<FactionData, List<Entity>> alive = new();
-    readonly Dictionary<FactionData, float> remainders = new();
     readonly Dictionary<FactionData, List<int>> history = new(); // population at each tick, for the graph
     float timer;
     float imbalance; // mean distance of the population ratios to 1, set by Balance()
@@ -46,13 +45,6 @@ public class FactionManager : MonoBehaviour
     {
         get => birthRate;
         set => birthRate = Mathf.Max(0f, value);
-    }
-
-    // Natural death speed: other scripts can read and change it at runtime
-    public float DeathRate
-    {
-        get => deathRate;
-        set => deathRate = Mathf.Max(0f, value);
     }
 
     void Awake()
@@ -69,7 +61,6 @@ public class FactionManager : MonoBehaviour
         {
             if (f == null) { Debug.Log("  - Faction NULL"); continue; }
             alive[f] = new List<Entity>();
-            remainders[f] = 0f;
             for (int i = 0; i < f.startPopulation; i++) Spawn(f);
             history[f] = new List<int> { alive[f].Count };
             Debug.Log($"  - Faction {f.name} initialized: {alive[f].Count} entities created");
@@ -104,14 +95,11 @@ public class FactionManager : MonoBehaviour
         foreach (var f in factions)
         {
             if (f == null) continue;
-            // Logistic growth: births fade out as the faction fills its room, deaths are proportional.
-            // Predation is already handled by Consume(). An empty faction stays empty (extinction).
-            // The room is sized so that the equilibrium population is exactly f.target.
+            // Logistic growth: births fade out as the faction fills its room (f.target), same rate for every faction.
+            // No natural death: predation is handled by Consume(). An empty faction stays empty (extinction).
             float n = alive[f].Count;
-            float birth = birthRate * f.birthMultiplier;
-            float death = deathRate * f.deathMultiplier;
-            float room = f.target / Mathf.Max(1f - death / Mathf.Max(birth, 0.0001f), 0.01f);
-            float density = Mathf.Max(0f, 1f - n / room);
+            float birth = birthRate;
+            float density = Mathf.Max(0f, 1f - n / f.target);
 
             // Births are decided per island (before any removal, entities are still alive).
             // An island needs at least 2 members to reproduce: a lone entity is sterile.
@@ -127,13 +115,6 @@ public class FactionManager : MonoBehaviour
                     anchors.Add(c[UnityEngine.Random.Range(0, c.Count)].transform.position);
             }
 
-            // Natural deaths, proportional to the population (the fractional part is kept for the next tick)
-            remainders[f] += death * n;
-            int deaths = (int)remainders[f];
-            remainders[f] -= deaths;
-            int removed = 0;
-            while (removed < deaths && alive[f].Count > f.minimum) { RemoveLast(f); removed++; }
-
             var spawned = new List<Vector2>();
             foreach (var anchor in anchors)
             {
@@ -145,7 +126,7 @@ public class FactionManager : MonoBehaviour
             {
                 string where = spawned.Count > 0 ? " at " + string.Join(", ", spawned.ConvertAll(p => p.ToString("F1"))) : "";
                 string islands = string.Join("/", clusters.ConvertAll(c => c.Count));
-                Debug.Log($"[Tick] {f.name}: {alive[f].Count} alive (islands {islands}, +{spawned.Count} spawned{where}, -{removed} removed)");
+                Debug.Log($"[Tick] {f.name}: {alive[f].Count} alive (islands {islands}, +{spawned.Count} spawned{where})");
             }
 
             var samples = history[f];
@@ -200,7 +181,7 @@ public class FactionManager : MonoBehaviour
 
     Vector2 SpawnPosition(FactionData f, Vector2? givenAnchor)
     {
-        float s = spread / (1f + concentration * imbalance);
+        float s = spread / (1f + concentration * imbalance); // initial population only
         var members = alive[f];
 
         // Without a given anchor, pick a random living member (initial population).
@@ -215,7 +196,21 @@ public class FactionManager : MonoBehaviour
 
         // The spread is a fraction of the area: convert it to world units
         Vector2 size = world.PointAt(Vector2.one) - world.PointAt(Vector2.zero);
-        var point = anchor + new Vector2(Gauss() * size.x, Gauss() * size.y) * s;
+        Vector2 point;
+        if (givenAnchor.HasValue)
+        {
+            // Newborn: right next to its parent, never far from it
+            float distance = UnityEngine.Random.Range(0.5f, 1f) * birthDistance * Mathf.Abs(size.x);
+            point = anchor;
+            // Retry other directions if the point falls outside, otherwise clamping would stack it on the parent at an edge/corner
+            for (int attempt = 0; attempt < 8; attempt++)
+            {
+                point = anchor + UnityEngine.Random.insideUnitCircle.normalized * distance;
+                if (world.Contains(point)) break;
+            }
+        }
+        else
+            point = anchor + new Vector2(Gauss() * size.x, Gauss() * size.y) * s;
 
         // Let the world keep the point inside (same as for moving entities)
         var unusedDirection = Vector2.zero;
@@ -225,13 +220,6 @@ public class FactionManager : MonoBehaviour
     // Box-Muller: Unity has no gaussian random
     static float Gauss() =>
         Mathf.Sqrt(-2f * Mathf.Log(1f - UnityEngine.Random.value)) * Mathf.Cos(2f * Mathf.PI * UnityEngine.Random.value);
-
-    void RemoveLast(FactionData f)
-    {
-        int last = alive[f].Count - 1;
-        Destroy(alive[f][last].gameObject);
-        alive[f].RemoveAt(last);
-    }
 
     // Debug display of the populations
     void OnGUI()

@@ -17,6 +17,10 @@ public class PlayerBacteria : MonoBehaviour
     [Tooltip("Number of consumptions needed for one growth step")]
     [SerializeField] int consumptionsPerGrowth = 10;
 
+    [Header("Score")]
+    [Tooltip("Points per eaten entity, the same for every faction")]
+    [SerializeField] int pointsPerEntity = 10;
+
     [Header("Hunger")]
     [Tooltip("Duration (s) of a cycle")]
     [SerializeField] float interval = 10f;
@@ -38,6 +42,7 @@ public class PlayerBacteria : MonoBehaviour
     public float EatenThisCycle { get; private set; } // sum of the energy of what was eaten this cycle
     public float TimeLeft { get; private set; }
     public int CycleCount { get; private set; }
+    public int Score { get; private set; } // total points of everything eaten
 
     /// <summary>(eaten, quota) - for the UI</summary>
     public event Action<float, int> OnEaten;
@@ -83,6 +88,7 @@ public class PlayerBacteria : MonoBehaviour
 
     void OnConsume(FactionData faction)
     {
+        Score += pointsPerEntity;
         EatenThisCycle += faction.energy; // a rare faction can count for more than one entity
         consumedCount++;
         if (consumedCount % Mathf.Max(1, consumptionsPerGrowth) == 0)
@@ -102,9 +108,19 @@ public class PlayerBacteria : MonoBehaviour
         OnCycleStarted?.Invoke(CycleCount, CurrentQuota);
     }
 
+    // Placeholder display of the hunger quota (the real UI can subscribe to OnEaten / OnCycleStarted instead)
+    void OnGUI()
+    {
+        bool done = EatenThisCycle >= CurrentQuota;
+        var style = new GUIStyle(GUI.skin.label) { fontSize = 28, alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
+        style.normal.textColor = done ? Color.green : (TimeLeft < 3f ? Color.red : Color.white);
+        GUI.Label(new Rect(0f, Screen.height - 60f, Screen.width, 50f),
+            $"Eat {EatenThisCycle:0.#} / {CurrentQuota}   -   {Mathf.Max(0f, TimeLeft):0.0}s   (cycle {CycleCount + 1})   -   Score {Score}", style);
+    }
+
     void GameOver()
     {
-        Debug.Log($"GAME OVER - Starved! (cycle {CycleCount}, ate {EatenThisCycle}/{CurrentQuota})");
+        Debug.Log($"GAME OVER - Starved! (cycle {CycleCount}, ate {EatenThisCycle}/{CurrentQuota}, score {Score})");
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }

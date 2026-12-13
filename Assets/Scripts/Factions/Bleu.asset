@@ -18,8 +18,6 @@ MonoBehaviour:
   energy: 3
   mass: 1
   speedBonus: 0
-  birthMultiplier: 0.6
-  deathMultiplier: 0.6
   prey: {fileID: 0}
   target: 15
   startPopulation: 10
