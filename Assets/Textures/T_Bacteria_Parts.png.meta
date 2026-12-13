@@ -120,12 +120,12 @@ TextureImporter:
       name: T_Bacteria_Ear_Green
       rect:
         serializedVersion: 2
-        x: 8
-        y: 153
+        x: 15
+        y: 158
         width: 30
-        height: 33
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        height: 29
+      alignment: 9
+      pivot: {x: 0.47991517, y: 0.27842396}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -142,12 +142,12 @@ TextureImporter:
       name: T_Bacteria_Ear_Blue
       rect:
         serializedVersion: 2
-        x: 60
-        y: 149
-        width: 33
-        height: 40
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 59
+        y: 155
+        width: 29
+        height: 36
+      alignment: 9
+      pivot: {x: 0.5123386, y: 0.26462343}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -164,12 +164,12 @@ TextureImporter:
       name: T_Bacteria_Ear_Red
       rect:
         serializedVersion: 2
-        x: 109
-        y: 163
-        width: 80
-        height: 26
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 12
+        y: 5
+        width: 22
+        height: 78
+      alignment: 9
+      pivot: {x: 0.596855, y: 0.10279657}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -186,12 +186,12 @@ TextureImporter:
       name: T_Bacteria_Tail_Blue
       rect:
         serializedVersion: 2
-        x: 36
-        y: 83
-        width: 151
-        height: 40
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 42
+        y: 86
+        width: 152
+        height: 37
+      alignment: 9
+      pivot: {x: 0.047673, y: 0.45086047}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -208,12 +208,12 @@ TextureImporter:
       name: T_Bacteria_Tail_Green
       rect:
         serializedVersion: 2
-        x: 64
-        y: 44
-        width: 126
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 65
+        y: 47
+        width: 127
+        height: 33
+      alignment: 9
+      pivot: {x: 0.061821707, y: 0.24827425}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -230,12 +230,12 @@ TextureImporter:
       name: T_Bacteria_Tail_Red
       rect:
         serializedVersion: 2
-        x: 75
+        x: 66
         y: 8
-        width: 117
+        width: 118
         height: 27
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.06395948, y: 0.43609917}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
