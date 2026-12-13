@@ -16,12 +16,9 @@ public class FactionManager : MonoBehaviour
     [SerializeField] float birthDistance = 0.02f; // a newborn appears between half this and this distance from its parent, as a fraction of the area
 
     [Header("Effect")]
-    [SerializeField] Material burstMaterial;     // round particle material
-    ParticleSystem burst;                        // created in Awake
-    [Min(0)]
-    [SerializeField] int burstCount = 12;        // particles per consumption
+    [SerializeField] GameObject deathFx;         // prefab played at the center of each eaten entity (Assets/FX/FX_Death)
     [Min(0f)]
-    [SerializeField] float burstSpeed = 3f;      // outward speed of each particle
+    [SerializeField] float deathFxLifetime = 2f; // seconds before the instance is destroyed, longer than the longest particle
 
     [SerializeField] AudioClip consumeSound;     // played at each consumption
     AudioSource audioSource;                     // created in Awake
@@ -50,12 +47,6 @@ public class FactionManager : MonoBehaviour
         // Fallback so existing scenes keep working without manual setup
         if (world == null) world = GetComponent<World>();
         if (world == null) world = gameObject.AddComponent<RectWorld>();
-        burst = gameObject.AddComponent<ParticleSystem>(); // created here, so the scene needs no setup
-        var main = burst.main;
-        main.simulationSpace = ParticleSystemSimulationSpace.World; // old particles stay where they were emitted
-        var emission = burst.emission;
-        emission.enabled = false; // particles come only from Burst()
-        burst.GetComponent<ParticleSystemRenderer>().sharedMaterial = burstMaterial;
         audioSource = gameObject.AddComponent<AudioSource>();
         audioSource.playOnAwake = false;
         areaSize = world.PointAt(Vector2.one) - world.PointAt(Vector2.zero);
@@ -86,21 +77,11 @@ public class FactionManager : MonoBehaviour
     {
         if (e == null || !alive[e.Faction].Remove(e)) return;
         eatenThisTick[e.Faction]++;
-        Burst(e);
+        if (deathFx != null) // shortcut: one Instantiate/Destroy per meal, pool it if it shows in the profiler
+            Destroy(Instantiate(deathFx, e.transform.position, Quaternion.identity), deathFxLifetime);
         if (consumeSound != null) audioSource.PlayOneShot(consumeSound);
         Consumed?.Invoke(e.Faction);
         Recycle(e);
-    }
-
-    // particles fly radially outward from the center of the eaten entity
-    void Burst(Entity e)
-    {
-        var emit = new ParticleSystem.EmitParams { position = e.transform.position, startColor = e.Faction.color };
-        for (int i = 0; i < burstCount; i++)
-        {
-            emit.velocity = UnityEngine.Random.insideUnitCircle.normalized * burstSpeed;
-            burst.Emit(emit, 1);
-        }
     }
 
     // recycled by Spawn(): no Destroy/Instantiate garbage at runtime
