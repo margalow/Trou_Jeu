@@ -23,6 +23,9 @@ public class FactionManager : MonoBehaviour
     [Min(0f)]
     [SerializeField] float burstSpeed = 3f;      // outward speed of each particle
 
+    [SerializeField] AudioClip consumeSound;     // played at each consumption
+    AudioSource audioSource;                     // created in Awake
+
     [Header("Debug")]
     [SerializeField] bool logTicks = true;       // log population, spawns and removals of each faction at every tick
 
@@ -59,6 +62,8 @@ public class FactionManager : MonoBehaviour
         var emission = burst.emission;
         emission.enabled = false; // particles come only from Burst()
         burst.GetComponent<ParticleSystemRenderer>().sharedMaterial = burstMaterial;
+        audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.playOnAwake = false;
         areaSize = world.PointAt(Vector2.one) - world.PointAt(Vector2.zero);
     }
 
@@ -89,6 +94,7 @@ public class FactionManager : MonoBehaviour
         if (e == null || !alive[e.Faction].Remove(e)) return;
         eatenThisTick[e.Faction]++;
         Burst(e);
+        if (consumeSound != null) audioSource.PlayOneShot(consumeSound);
         Consumed?.Invoke(e.Faction);
         Recycle(e);
     }
