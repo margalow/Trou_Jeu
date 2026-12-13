@@ -13,6 +13,7 @@ public class JellyBlob : MonoBehaviour
     public int points = 80;
     public float radius = 1.2f;
     public float outlineWidth = 0.07f;
+    public float growSmoothing = 10f;   // how fast the radius eases toward its target size
 
     [Header("Anchor")]
     [Range(0, 1)] public float drift = 0.1f;    // 0 = perfectly fixed, higher = body slides toward the mouse
@@ -34,6 +35,13 @@ public class JellyBlob : MonoBehaviour
     float[] r, v, nr, ang;
     Vector2 pos, vel, target, anchor;
     float t;
+    float targetRadius;
+
+    /// <summary>Permanently increases (or decreases, if negative) the blob size. The change is eased in.</summary>
+    public void Grow(float amount)
+    {
+        targetRadius = Mathf.Max(0.1f, targetRadius + amount);
+    }
 
     struct Lobe { public float a, s, w, k, ph; }
     Lobe[] lobes;
@@ -41,6 +49,7 @@ public class JellyBlob : MonoBehaviour
     void Start()
     {
         int N = points;
+        targetRadius = radius;
         r = new float[N]; v = new float[N]; nr = new float[N]; ang = new float[N];
         for (int i = 0; i < N; i++)
         {
@@ -123,6 +132,10 @@ public class JellyBlob : MonoBehaviour
         // Paused (timeScale 0): dt = 0 would make Step divide 0 by 0 (NaN) and corrupt the mesh for good
         float dt = Mathf.Min(Time.deltaTime, 1f / 30f);
         if (dt <= 0f) return;
+
+        // Ease the radius toward its target so growth looks smooth
+        radius = Mathf.Lerp(radius, targetRadius, 1f - Mathf.Exp(-growSmoothing * dt));
+
         const int sub = 3;
         for (int s = 0; s < sub; s++) Step(dt / sub);
 

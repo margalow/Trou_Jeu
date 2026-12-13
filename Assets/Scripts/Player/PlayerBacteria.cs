@@ -37,6 +37,8 @@ public class PlayerBacteria : MonoBehaviour
     CircleCollider2D col;
     SpriteRenderer sprite;
     BacteriaMovement movement;
+    JellyBlob blob;
+    float blobBaseRadius;
     float currentInterval;
     int consumedCount;
 
@@ -62,6 +64,10 @@ public class PlayerBacteria : MonoBehaviour
         sprite = GetComponentInChildren<SpriteRenderer>();
         movement = GetComponent<BacteriaMovement>();
         col.isTrigger = true;
+
+        // The jelly mesh is built in world space, so scaling the transform doesn't change how big it looks
+        blob = GetComponentInChildren<JellyBlob>();
+        if (blob != null) blobBaseRadius = blob.radius;
 
         currentInterval = interval;
         CurrentQuota = startingQuota;
@@ -98,7 +104,11 @@ public class PlayerBacteria : MonoBehaviour
         EatenThisCycle++; // every entity counts as one, whatever its faction
         consumedCount++;
         if (consumedCount % Mathf.Max(1, consumptionsPerGrowth) == 0)
+        {
             transform.localScale += new Vector3(growthStep, growthStep, 0f);
+            // Same relative growth as the scale, so the visual matches the collider
+            if (blob != null) blob.Grow(growthStep * blobBaseRadius);
+        }
         movement.SetSpeedMultiplier(Mathf.Pow(1.05f, transform.localScale.x));
         sprite.color = Color.Lerp(sprite.color, faction.color, 0.1f);
         OnEaten?.Invoke(EatenThisCycle, CurrentQuota);
