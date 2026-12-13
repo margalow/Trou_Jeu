@@ -13,10 +13,6 @@ public class FactionManager : MonoBehaviour
     [FormerlySerializedAs("intervalle")]
     [SerializeField] float interval = 1f;
     [Min(0f)]
-    [SerializeField] float birthRate = 0.2f;   // births per individual per tick when there is plenty of room
-    [Min(0f)]
-    [SerializeField] float mateRadius = 0.1f;  // two entities closer than this (fraction of the area) are on the same island; a lone entity is sterile
-    [Min(0f)]
     [SerializeField] float birthDistance = 0.02f; // a newborn appears between half this and this distance from its parent, as a fraction of the area
 
     [Header("Debug")]
@@ -37,21 +33,17 @@ public class FactionManager : MonoBehaviour
 
     readonly Dictionary<FactionData, List<Entity>> alive = new();
     readonly Dictionary<FactionData, List<int>> history = new(); // population at each tick, for the graph
+    readonly Stack<Entity> pool = new(); // consumed entities waiting to be reused
+    Vector2 areaSize;                    // world size, computed once
     float timer;
     float imbalance; // mean distance of the population ratios to 1, set by Balance()
-
-    // Birth speed: other scripts can read and change it at runtime
-    public float BirthRate
-    {
-        get => birthRate;
-        set => birthRate = Mathf.Max(0f, value);
-    }
 
     void Awake()
     {
         // Fallback so existing scenes keep working without manual setup
         if (world == null) world = GetComponent<World>();
         if (world == null) world = gameObject.AddComponent<RectWorld>();
+        areaSize = world.PointAt(Vector2.one) - world.PointAt(Vector2.zero);
     }
 
     void Start()
@@ -79,7 +71,8 @@ public class FactionManager : MonoBehaviour
     {
         if (e == null || !alive[e.Faction].Remove(e)) return;
         Consumed?.Invoke(e.Faction);
-        Destroy(e.gameObject);
+        e.gameObject.SetActive(false); // recycled by Spawn(): no Destroy/Instantiate garbage at runtime
+        pool.Push(e);
     }
 
     float Ratio(FactionData f) => (float)alive[f].Count / f.target;
@@ -95,38 +88,23 @@ public class FactionManager : MonoBehaviour
         foreach (var f in factions)
         {
             if (f == null) continue;
-            // Logistic growth: births fade out as the faction fills its room (f.target), same rate for every faction.
+            // Fixed number of births per tick (f.spawnRate), whatever the population.
             // No natural death: predation is handled by Consume(). An empty faction stays empty (extinction).
-            float n = alive[f].Count;
-            float birth = birthRate;
-            float density = Mathf.Max(0f, 1f - n / f.target);
-
-            // Births are decided per island (before any removal, entities are still alive).
-            // An island needs at least 2 members to reproduce: a lone entity is sterile.
-            var clusters = Clusters(f);
-            var anchors = new List<Vector2>();
-            foreach (var c in clusters)
-            {
-                if (c.Count < 2) continue;
-                float expected = birth * c.Count * density;
-                int births = (int)expected;
-                if (UnityEngine.Random.value < expected - births) births++; // fraction = chance of one more
-                for (int i = 0; i < births; i++)
-                    anchors.Add(c[UnityEngine.Random.Range(0, c.Count)].transform.position);
-            }
-
-            var spawned = new List<Vector2>();
-            foreach (var anchor in anchors)
-            {
-                if (alive[f].Count >= f.maximum) break;
-                spawned.Add(Spawn(f, anchor));
-            }
+            // Spawned in one go: only the count is needed, positions are collected just for the debug log
+            int before = alive[f].Count;
+            var spawned = logTicks ? new List<Vector2>() : null;
+            if (before > 0)
+                for (int i = 0; i < f.spawnRate && alive[f].Count < f.maximum; i++)
+                {
+                    var p = Spawn(f);
+                    spawned?.Add(p);
+                }
+            int spawnedCount = alive[f].Count - before;
 
             if (logTicks)
             {
-                string where = spawned.Count > 0 ? " at " + string.Join(", ", spawned.ConvertAll(p => p.ToString("F1"))) : "";
-                string islands = string.Join("/", clusters.ConvertAll(c => c.Count));
-                Debug.Log($"[Tick] {f.name}: {alive[f].Count} alive (islands {islands}, +{spawned.Count} spawned{where})");
+                string where = spawnedCount > 0 ? " at " + string.Join(", ", spawned.ConvertAll(p => p.ToString("F1"))) : "";
+                Debug.Log($"[Tick] {f.name}: {alive[f].Count} alive (+{spawnedCount} spawned{where})");
             }
 
             var samples = history[f];
@@ -135,45 +113,19 @@ public class FactionManager : MonoBehaviour
         }
     }
 
-    // Groups the members of a faction into islands: two members closer than mateRadius are on the same island
-    List<List<Entity>> Clusters(FactionData f)
-    {
-        var members = alive[f];
-        Vector2 size = world.PointAt(Vector2.one) - world.PointAt(Vector2.zero);
-        float radius = mateRadius * Mathf.Abs(size.x); // mateRadius is a fraction of the area
-        float sqrRadius = radius * radius;
-
-        // Union-find: islands can be chains of neighbours
-        var parent = new int[members.Count];
-        for (int i = 0; i < parent.Length; i++) parent[i] = i;
-        int Find(int i)
-        {
-            while (parent[i] != i) { parent[i] = parent[parent[i]]; i = parent[i]; }
-            return i;
-        }
-
-        for (int i = 0; i < members.Count; i++)
-            for (int j = i + 1; j < members.Count; j++)
-            {
-                Vector2 delta = members[i].transform.position - members[j].transform.position;
-                if (delta.sqrMagnitude <= sqrRadius) parent[Find(i)] = Find(j);
-            }
-
-        var groups = new Dictionary<int, List<Entity>>();
-        for (int i = 0; i < members.Count; i++)
-        {
-            int root = Find(i);
-            if (!groups.TryGetValue(root, out var group)) groups[root] = group = new List<Entity>();
-            group.Add(members[i]);
-        }
-        return new List<List<Entity>>(groups.Values);
-    }
-
     // anchor: where the newborn appears (around the parents). Without it, a random living member is used.
     Vector2 Spawn(FactionData f, Vector2? anchor = null)
     {
         var position = SpawnPosition(f, anchor);
-        var e = Instantiate(prefab, position, Quaternion.identity, transform);
+        Entity e;
+        if (pool.Count > 0)
+        {
+            e = pool.Pop();
+            e.transform.position = position;
+            e.gameObject.SetActive(true);
+        }
+        else
+            e = Instantiate(prefab, position, Quaternion.identity, transform);
         e.Init(f, world);
         alive[f].Add(e);
         return position;
@@ -195,7 +147,7 @@ public class FactionManager : MonoBehaviour
             anchor = world.PointAt(f.spawnCenter);
 
         // The spread is a fraction of the area: convert it to world units
-        Vector2 size = world.PointAt(Vector2.one) - world.PointAt(Vector2.zero);
+        Vector2 size = areaSize;
         Vector2 point;
         if (givenAnchor.HasValue)
         {

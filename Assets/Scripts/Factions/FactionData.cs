@@ -20,6 +20,7 @@ public class FactionData : ScriptableObject
     [Min(0)] public int startPopulation = 20; // entities spawned at Start, before Balance() moves toward target
     [Min(0)] public int minimum = 5;
     [Min(1)] public int maximum = 80;
+    [Min(0)] public int spawnRate = 2; // entities spawned each tick, whatever the population
     [FormerlySerializedAs("vitesse")] public float speed = 1f;
 
     [Header("Spawn")]
