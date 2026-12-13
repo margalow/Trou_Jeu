@@ -15,7 +15,6 @@ MonoBehaviour:
   color: {r: 1, g: 0, b: 0, a: 1}
   shape: {fileID: 0}
   sound: {fileID: 0}
-  energy: 1
   mass: 1
   speedBonus: 0
   prey: {fileID: 0}
@@ -25,6 +24,6 @@ MonoBehaviour:
   maximum: 720
   spawnRate: 2
   speed: 0.05
-  ceiling: 5
-  rate: 0.3
+  ceiling: 3
+  rate: 0.5
   spawnCenter: {x: 0.8, y: 0.2}

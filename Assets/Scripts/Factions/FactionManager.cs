@@ -55,6 +55,7 @@ public class FactionManager : MonoBehaviour
         {
             if (f == null) { Debug.Log("  - Faction NULL"); continue; }
             alive[f] = new List<Entity>();
+            eatenThisTick[f] = 0;
             for (int i = 0; i < f.startPopulation; i++) Spawn(f);
             history[f] = new List<int> { alive[f].Count };
             Debug.Log($"  - Faction {f.name} initialized: {alive[f].Count} entities created");
@@ -72,7 +73,7 @@ public class FactionManager : MonoBehaviour
     public void Consume(Entity e)
     {
         if (e == null || !alive[e.Faction].Remove(e)) return;
-        eatenThisTick[e.Faction] = eatenThisTick.GetValueOrDefault(e.Faction) + 1;
+        eatenThisTick[e.Faction]++;
         Consumed?.Invoke(e.Faction);
         Recycle(e);
     }
@@ -91,12 +92,14 @@ public class FactionManager : MonoBehaviour
     {
         // Step 1: decide how many die in each faction, using the populations as they are now
         var toKill = new Dictionary<FactionData, int>();
+        foreach (var f in factions)
+            if (f != null) toKill[f] = 0;
         var summary = new List<string>();
         var details = new Dictionary<FactionData, List<string>>(); // computation of each kill, for the debug log
         foreach (var x in factions)
         {
             if (x == null) continue;
-            int eaten = eatenThisTick.GetValueOrDefault(x);
+            int eaten = eatenThisTick[x];
             if (logTicks) summary.Add($"{x.name} eaten {eaten}/ceiling {x.ceiling} -> {(Reached(x, eaten) ? "PRESSURE" : "ok")}");
             if (!Reached(x, eaten)) continue;
 
@@ -104,7 +107,7 @@ public class FactionManager : MonoBehaviour
             {
                 if (y == null || y == x) continue;
                 int killed = Mathf.RoundToInt(alive[y].Count * x.rate);
-                toKill[y] = toKill.GetValueOrDefault(y) + killed;
+                toKill[y] += killed;
                 if (logTicks)
                 {
                     if (!details.ContainsKey(y)) details[y] = new List<string>();
@@ -112,7 +115,8 @@ public class FactionManager : MonoBehaviour
                 }
             }
         }
-        eatenThisTick.Clear();
+        foreach (var f in factions)
+            if (f != null) eatenThisTick[f] = 0;
         tickCount++;
         if (logTicks) Debug.Log($"[Tick #{tickCount}] over-eating: {string.Join(" | ", summary)}");
 
