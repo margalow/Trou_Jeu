@@ -9,11 +9,13 @@ public class FollowCamera : MonoBehaviour
     [SerializeField] float smoothTime = 0.15f;
     [SerializeField] float zoomIn = 0.3f;        // share of the view size removed at full danger
     [SerializeField] float zoomSmoothTime = 0.5f;
+    [SerializeField] float shakeAmount = 0.02f;  // share of the view size, at full danger
 
     Camera cam;
     Vector3 velocity;
     float baseSize;
     float zoomVelocity;
+    Vector3 shakeOffset;
     PlayerBacteria player;
 
     void Awake()
@@ -36,9 +38,16 @@ public class FollowCamera : MonoBehaviour
         float danger = player != null ? player.DangerLevel : 0f;
         cam.orthographicSize = Mathf.SmoothDamp(cam.orthographicSize, baseSize * (1f - zoomIn * danger), ref zoomVelocity, zoomSmoothTime);
 
+        // Undo last frame's shake so the smoothing works on the real position
+        transform.position -= shakeOffset;
+
         var goal = new Vector3(target.position.x, target.position.y, transform.position.z);
         if (world != null) goal = Clamp(goal, world.Bounds);
         transform.position = Vector3.SmoothDamp(transform.position, goal, ref velocity, smoothTime);
+
+        // Shake grows with the danger, a new random offset each frame
+        shakeOffset = Random.insideUnitCircle * shakeAmount * cam.orthographicSize * danger;
+        transform.position += shakeOffset;
     }
 
     // The world can be smaller than the view (set at runtime): center on it then
