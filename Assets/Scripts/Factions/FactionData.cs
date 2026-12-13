@@ -10,7 +10,6 @@ public class FactionData : ScriptableObject
     [FormerlySerializedAs("son")] public AudioClip sound;
 
     [Header("Effects on the player")]
-    [FormerlySerializedAs("energie")] public float energy = 1f; // how much one eaten entity counts toward the hunger quota
     [FormerlySerializedAs("masse")] public float mass = 1f;
     [FormerlySerializedAs("bonusVitesse")] public float speedBonus = 0f;
 

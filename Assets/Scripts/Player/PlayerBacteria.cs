@@ -19,7 +19,7 @@ public class PlayerBacteria : MonoBehaviour
 
     [Header("Score")]
     [Tooltip("Points per eaten entity, the same for every faction")]
-    [SerializeField] int pointsPerEntity = 10;
+    [SerializeField] int pointsPerEntity = 1;
 
     [Header("Hunger")]
     [Tooltip("Duration (s) of a cycle")]
@@ -39,7 +39,7 @@ public class PlayerBacteria : MonoBehaviour
     int consumedCount;
 
     public int CurrentQuota { get; private set; }
-    public float EatenThisCycle { get; private set; } // sum of the energy of what was eaten this cycle
+    public float EatenThisCycle { get; private set; } // number of entities eaten this cycle
     public float TimeLeft { get; private set; }
     public int CycleCount { get; private set; }
     public int Score { get; private set; } // total points of everything eaten
@@ -74,10 +74,8 @@ public class PlayerBacteria : MonoBehaviour
         TimeLeft -= Time.deltaTime;
         if (TimeLeft > 0f) return;
 
-        if (EatenThisCycle >= CurrentQuota)
-            StartNextCycle();
-        else
-            GameOver();
+        // Time ran out: the quota is checked on every meal, so reaching this point means starvation
+        GameOver();
     }
 
     void OnTriggerStay2D(Collider2D collision)
@@ -89,13 +87,17 @@ public class PlayerBacteria : MonoBehaviour
     void OnConsume(FactionData faction)
     {
         Score += pointsPerEntity;
-        EatenThisCycle += faction.energy; // a rare faction can count for more than one entity
+        EatenThisCycle++; // every entity counts as one, whatever its faction
         consumedCount++;
         if (consumedCount % Mathf.Max(1, consumptionsPerGrowth) == 0)
             transform.localScale += new Vector3(growthStep, growthStep, 0f);
         movement.SetSpeedMultiplier(Mathf.Pow(1.05f, transform.localScale.x));
         sprite.color = Color.Lerp(sprite.color, faction.color, 0.1f);
         OnEaten?.Invoke(EatenThisCycle, CurrentQuota);
+
+        // Quota reached: start the next cycle right away, which resets the timer
+        if (EatenThisCycle >= CurrentQuota)
+            StartNextCycle();
     }
 
     void StartNextCycle()
