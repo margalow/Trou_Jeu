@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<< HEAD
 guid: bf96f89af4167b7b5b9d7f2095e2073b
+=======
+guid: de055264d36b34eb39c837d456017d26
+>>>>>>> 11924970 (add: music)
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}
