@@ -257,6 +257,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &519420033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b1e7c3a9d2f4e08b6a14c7d3e9f0a52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FollowCamera
+  target: {fileID: 0}
+  world: {fileID: 0}
+  smoothTime: 0.15
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -369,7 +384,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 712331279455783591, guid: 63183ceb2512e4245bed1aaba526b66a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6406079543598110314, guid: 63183ceb2512e4245bed1aaba526b66a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -452,15 +467,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 17ff84b8669c74125a3609e54dca3ca7, type: 2}
   - {fileID: 11400000, guid: a4eb0de8e35101886b9960e8f9fd64c2, type: 2}
   - {fileID: 11400000, guid: 5a970fd57a981fd0f8ea8c1a88729f3d, type: 2}
-  zone:
-    serializedVersion: 2
-    x: -8
-    y: -4.5
-    width: 16
-    height: 9
-  intervalle: 1
-  reactivite: 0.1
-  retour: 0.05
+  world: {fileID: 0}
+  interval: 1
+  reactivity: 0.1
+  returnRate: 0.05
+  slowdown: 2
+  spread: 0.3
+  concentration: 4
 --- !u!4 &1997728326
 Transform:
   m_ObjectHideFlags: 0
@@ -476,6 +489,38 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1997728330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1997728324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b1d7c0e9a3f4e28b6d4a1c2f8e70a93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameStarter
+  player: {fileID: 712331279455783591}
+--- !u!114 &1997728331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1997728324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac17c82c165414707aa95b6a0426c4ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RectWorld
+  width: 48
+  height: 27
+--- !u!1 &712331279455783591 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 712331279455783591, guid: 63183ceb2512e4245bed1aaba526b66a, type: 3}
+  m_PrefabInstance: {fileID: 799798865}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3092368122000054901
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -533,24 +578,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 017021562a442284db1fda19c497eff6, type: 3}
---- !u!1 &712331279455783591 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 712331279455783591, guid: 63183ceb2512e4245bed1aaba526b66a, type: 3}
-  m_PrefabInstance: {fileID: 799798865}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1997728330
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1997728324}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b1d7c0e9a3f4e28b6d4a1c2f8e70a93, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameStarter
-  player: {fileID: 712331279455783591}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -560,32 +587,3 @@ SceneRoots:
   - {fileID: 799798865}
   - {fileID: 3092368122000054901}
   - {fileID: 1997728326}
---- !u!114 &1997728331
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1997728324}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac17c82c165414707aa95b6a0426c4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RectWorld
-  width: 48
-  height: 27
---- !u!114 &519420033
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 519420028}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b1e7c3a9d2f4e08b6a14c7d3e9f0a52, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FollowCamera
-  target: {fileID: 0}
-  world: {fileID: 0}
-  smoothTime: 0.15

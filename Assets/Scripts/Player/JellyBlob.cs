@@ -1,0 +1,207 @@
+using UnityEngine;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
+
+[RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
+public class JellyBlob : MonoBehaviour
+{
+    [Header("Rendering")]
+    public Material material;           // material using the Jelly/Blob shader
+
+    [Header("Shape")]
+    public int points = 80;
+    public float radius = 1.2f;
+    public float outlineWidth = 0.07f;
+
+    [Header("Anchor")]
+    [Range(0, 1)] public float drift = 0.1f;    // 0 = perfectly fixed, higher = body slides toward the mouse
+    public float pullAmount = 0.6f;             // how much the side facing the mouse bulges
+    public float maxPullDistance = 6f;          // mouse distance (in radii) where the pull maxes out
+
+    [Header("Jelly feel")]
+    public float spring = 140f;
+    public float damping = 5f;
+    public float neighbour = 900f;      // wave speed along the skin
+    public float inertia = 0.06f;       // jiggle on acceleration
+    public float followStiffness = 28f;
+    public float followDamping = 7f;
+    public float stretchAmount = 1f;
+    public float squishImpulse = 0.09f; // click squish strength
+
+    Mesh mesh;
+    Vector3[] verts;
+    float[] r, v, nr, ang;
+    Vector2 pos, vel, target, anchor;
+    float t;
+
+    struct Lobe { public float a, s, w, k, ph; }
+    Lobe[] lobes;
+
+    void Start()
+    {
+        int N = points;
+        r = new float[N]; v = new float[N]; nr = new float[N]; ang = new float[N];
+        for (int i = 0; i < N; i++)
+        {
+            ang[i] = i * Mathf.PI * 2f / N;
+            r[i] = radius;
+        }
+
+        // Lobes act like limbs that slowly drift around the body
+        lobes = new Lobe[4];
+        for (int i = 0; i < 4; i++)
+            lobes[i] = new Lobe { a = i * 1.7f, s = .15f + i * .07f, w = .22f + i * .03f, k = .9f - i * .1f, ph = i * 2.3f };
+
+        pos = target = anchor = transform.position;
+
+        // Vertex layout:
+        // 0                 : center
+        // 1 .. N            : fill rim
+        // N+1 .. 2N         : outline inner edge
+        // 2N+1 .. 3N        : outline outer edge
+        verts = new Vector3[1 + 3 * N];
+
+        // UVs feed the shader: x = distance from center (0..1), y > 0.5 = outline strip
+        var uvs = new Vector2[verts.Length];
+        uvs[0] = new Vector2(0, 0);
+        for (int i = 0; i < N; i++)
+        {
+            uvs[1 + i]         = new Vector2(1, 0);
+            uvs[1 + N + i]     = new Vector2(0, 1);
+            uvs[1 + 2 * N + i] = new Vector2(0, 1);
+        }
+
+        var tris = new int[N * 3 + N * 6];
+        int k = 0;
+        for (int i = 0; i < N; i++)
+        {
+            int j = (i + 1) % N;
+
+            // fill fan
+            tris[k++] = 0; tris[k++] = 1 + j; tris[k++] = 1 + i;
+
+            // outline quad
+            int ai = 1 + N + i,     aj = 1 + N + j;
+            int bi = 1 + 2 * N + i, bj = 1 + 2 * N + j;
+            tris[k++] = ai; tris[k++] = aj; tris[k++] = bi;
+            tris[k++] = aj; tris[k++] = bj; tris[k++] = bi;
+        }
+
+        mesh = new Mesh { name = "JellyBlob" };
+        mesh.MarkDynamic();
+        mesh.vertices = verts;
+        mesh.uv = uvs;
+        mesh.triangles = tris;
+        GetComponent<MeshFilter>().sharedMesh = mesh;
+
+        var mr = GetComponent<MeshRenderer>();
+        mr.sharedMaterial = material != null ? material : new Material(Shader.Find("Jelly/Blob"));
+        mr.sortingLayerName = "Default";
+        mr.sortingOrder = 0;
+    }
+
+    void Update()
+    {
+#if ENABLE_INPUT_SYSTEM
+        if (Mouse.current == null) return;
+        Vector2 screen = Mouse.current.position.ReadValue();
+        bool pressed = Mouse.current.leftButton.wasPressedThisFrame;
+#else
+        Vector2 screen = Input.mousePosition;
+        bool pressed = Input.GetMouseButtonDown(0);
+#endif
+        var cam = Camera.main;
+        target = cam.ScreenToWorldPoint(new Vector3(screen.x, screen.y, -cam.transform.position.z));
+
+        // Fixed point the blob is drawn around
+        anchor = cam.ViewportToWorldPoint(new Vector3(0.5f, 0.5f, -cam.transform.position.z));
+
+        if (pressed)
+            for (int i = 0; i < points; i++) v[i] -= radius * squishImpulse * 60f;
+
+        float dt = Mathf.Min(Time.deltaTime, 1f / 30f);
+        const int sub = 3;
+        for (int s = 0; s < sub; s++) Step(dt / sub);
+
+        Rebuild();
+    }
+
+    float BaseRadius(float a)
+    {
+        float k = 1f + .08f * Mathf.Sin(3 * a + t * .9f) + .06f * Mathf.Sin(5 * a - t * 1.3f);
+        foreach (var L in lobes)
+        {
+            float c = L.a + t * L.s + Mathf.Sin(t * .7f + L.ph) * .5f;
+            float d = Mathf.DeltaAngle(a * Mathf.Rad2Deg, c * Mathf.Rad2Deg) * Mathf.Deg2Rad;
+            k += L.k * Mathf.Exp(-(d * d) / (2 * L.w * L.w)) * (1f + .25f * Mathf.Sin(t * 1.6f + L.ph));
+        }
+        return radius * .85f * k;
+    }
+
+    void Step(float dt)
+    {
+        int N = points;
+        t += dt;
+
+        // Virtual center follows the mouse with a springy lag (drives stretch + jiggle)
+        Vector2 oldVel = vel;
+        vel += ((target - pos) * followStiffness - vel * followDamping) * dt;
+        pos += vel * dt;
+        Vector2 acc = (vel - oldVel) / dt;
+
+        float sp = vel.magnitude;
+        Vector2 vd = sp > 0.01f ? vel / sp : Vector2.zero;
+        float stretch = Mathf.Min(sp / (radius * 14f), .6f) * stretchAmount;
+
+        // Bulge toward the mouse, relative to the fixed anchor
+        Vector2 toMouse = target - anchor;
+        float dist = toMouse.magnitude;
+        Vector2 pd = dist > 0.001f ? toMouse / dist : Vector2.zero;
+        float pull = Mathf.Clamp01(dist / (radius * maxPullDistance)) * pullAmount;
+
+        for (int i = 0; i < N; i++)
+        {
+            Vector2 n = new Vector2(Mathf.Cos(ang[i]), Mathf.Sin(ang[i]));
+            float along = Vector2.Dot(n, vd);   // +1 = front, -1 = back
+
+            // Squash & stretch: front bulges, sides pinch, rear trails a tail
+            float tgt = BaseRadius(ang[i]) * (1f + stretch * (along * along * 1.1f - .35f));
+            if (along < 0) tgt += radius * stretch * 1.2f * Mathf.Pow(-along, 3);
+
+            // Pull toward the mouse
+            float toward = Vector2.Dot(n, pd);
+            if (toward > 0) tgt += radius * pull * Mathf.Pow(toward, 3) * 1.5f;
+            else            tgt *= 1f - pull * 0.15f * (-toward);
+
+            float l = r[(i + N - 1) % N], rr = r[(i + 1) % N];
+            float f = (tgt - r[i]) * spring - v[i] * damping;  // spring + damping
+            f += (l + rr - 2 * r[i]) * neighbour;               // waves along the skin
+            f -= Vector2.Dot(acc, n) * inertia;                 // inertia jiggle
+            v[i] += f * dt;
+            nr[i] = r[i] + v[i] * dt;
+        }
+        System.Array.Copy(nr, r, N);
+    }
+
+    void Rebuild()
+    {
+        int N = points;
+
+        // Drawn around the anchor, with a small slide toward the simulated position
+        Vector2 offset = Vector2.ClampMagnitude((pos - anchor) * drift, radius * 0.8f);
+        Vector3 center = new Vector3(anchor.x + offset.x, anchor.y + offset.y, 0);
+
+        verts[0] = transform.InverseTransformPoint(center);
+        for (int i = 0; i < N; i++)
+        {
+            Vector3 n = new Vector3(Mathf.Cos(ang[i]), Mathf.Sin(ang[i]), 0);
+            Vector3 p = transform.InverseTransformPoint(center + n * r[i]);
+            verts[1 + i] = p;
+            verts[1 + N + i] = p;
+            verts[1 + 2 * N + i] = transform.InverseTransformPoint(center + n * (r[i] + outlineWidth));
+        }
+        mesh.vertices = verts;
+        mesh.RecalculateBounds();
+    }
+}

@@ -158,10 +158,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: BacteriaArt
       objectReference: {fileID: 0}
-    - target: {fileID: 1648377240761671539, guid: 869f0687f25e6424eabc8940710d6f1e, type: 3}
-      propertyPath: m_Name
-      value: BacteriaBody
-      objectReference: {fileID: 0}
     - target: {fileID: 4238096424747890082, guid: 869f0687f25e6424eabc8940710d6f1e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
