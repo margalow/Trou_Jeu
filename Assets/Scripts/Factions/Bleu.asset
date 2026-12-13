@@ -15,13 +15,15 @@ MonoBehaviour:
   color: {r: 0.29369885, g: 0.41837028, b: 0.8301887, a: 1}
   shape: {fileID: -2413806693520163455, guid: d579d717bb824d4f5b5dd65519b8112a, type: 3}
   sound: {fileID: 0}
-  energy: 10
+  energy: 3
   mass: 1
   speedBonus: 0
   prey: {fileID: 0}
-  target: 30
-  startPopulation: 20
-  minimum: 20
+  target: 15
+  startPopulation: 10
+  minimum: 0
   maximum: 720
   speed: 0.1
+  ceiling: 4
+  rate: 0.4
   spawnCenter: {x: 0.2, y: 0.2}

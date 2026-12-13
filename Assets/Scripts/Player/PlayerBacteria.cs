@@ -1,24 +1,53 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// The player: eats the entities it touches, grows, and must eat a quota of entities every cycle.
+/// The quota increases after each successful cycle, otherwise the bacteria starves (game over).
+/// </summary>
 [RequireComponent(typeof(CircleCollider2D))]
 public class PlayerBacteria : MonoBehaviour
 {
     public FactionManager factionManager;
-    [SerializeField] float timeBeforeGameOver = 5f;
+
     [Header("Growth")]
     [Tooltip("Scale added each time the bacteria grows (1px = 0.01 if PPU = 100)")]
     [SerializeField] float growthStep = 0.01f;
     [Tooltip("Number of consumptions needed for one growth step")]
     [SerializeField] int consumptionsPerGrowth = 10;
 
+    [Header("Score")]
+    [Tooltip("Points per eaten entity, the same for every faction")]
+    [SerializeField] int pointsPerEntity = 10;
+
+    [Header("Hunger")]
+    [Tooltip("Duration (s) of a cycle")]
+    [SerializeField] float interval = 10f;
+    [Tooltip("Entities to eat during the first cycle")]
+    [SerializeField] int startingQuota = 3;
+    [Tooltip("Extra entities required at each new cycle")]
+    [SerializeField] int quotaIncreasePerCycle = 1;
+    [Tooltip("Reduces the cycle duration (s) at each cycle, 0 = constant")]
+    [SerializeField] float intervalDecreasePerCycle = 0f;
+    [SerializeField] float minInterval = 3f;
+
     CircleCollider2D col;
     SpriteRenderer sprite;
     BacteriaMovement movement;
-    float timeSinceLastConsumption;
+    float currentInterval;
     int consumedCount;
 
-    public float TimeSinceLastConsumption => timeSinceLastConsumption;
+    public int CurrentQuota { get; private set; }
+    public float EatenThisCycle { get; private set; } // sum of the energy of what was eaten this cycle
+    public float TimeLeft { get; private set; }
+    public int CycleCount { get; private set; }
+    public int Score { get; private set; } // total points of everything eaten
+
+    /// <summary>(eaten, quota) - for the UI</summary>
+    public event Action<float, int> OnEaten;
+    /// <summary>A new cycle started (cycle number, quota) - for the UI</summary>
+    public event Action<int, int> OnCycleStarted;
 
     void Awake()
     {
@@ -26,7 +55,10 @@ public class PlayerBacteria : MonoBehaviour
         sprite = GetComponentInChildren<SpriteRenderer>();
         movement = GetComponent<BacteriaMovement>();
         col.isTrigger = true;
-        timeSinceLastConsumption = timeBeforeGameOver;
+
+        currentInterval = interval;
+        CurrentQuota = startingQuota;
+        TimeLeft = currentInterval;
     }
 
     void Start()
@@ -34,12 +66,17 @@ public class PlayerBacteria : MonoBehaviour
         if (factionManager == null)
             factionManager = FindAnyObjectByType<FactionManager>();
         factionManager.Consumed += OnConsume;
+        OnCycleStarted?.Invoke(CycleCount, CurrentQuota);
     }
 
     void Update()
     {
-        timeSinceLastConsumption -= Time.deltaTime;
-        if (timeSinceLastConsumption <= 0f)
+        TimeLeft -= Time.deltaTime;
+        if (TimeLeft > 0f) return;
+
+        if (EatenThisCycle >= CurrentQuota)
+            StartNextCycle();
+        else
             GameOver();
     }
 
@@ -51,17 +88,39 @@ public class PlayerBacteria : MonoBehaviour
 
     void OnConsume(FactionData faction)
     {
-        timeSinceLastConsumption = timeBeforeGameOver;
+        Score += pointsPerEntity;
+        EatenThisCycle += faction.energy; // a rare faction can count for more than one entity
         consumedCount++;
         if (consumedCount % Mathf.Max(1, consumptionsPerGrowth) == 0)
             transform.localScale += new Vector3(growthStep, growthStep, 0f);
         movement.SetSpeedMultiplier(Mathf.Pow(1.05f, transform.localScale.x));
         sprite.color = Color.Lerp(sprite.color, faction.color, 0.1f);
+        OnEaten?.Invoke(EatenThisCycle, CurrentQuota);
+    }
+
+    void StartNextCycle()
+    {
+        CycleCount++;
+        CurrentQuota += quotaIncreasePerCycle;
+        EatenThisCycle = 0;
+        currentInterval = Mathf.Max(minInterval, currentInterval - intervalDecreasePerCycle);
+        TimeLeft = currentInterval;
+        OnCycleStarted?.Invoke(CycleCount, CurrentQuota);
+    }
+
+    // Placeholder display of the hunger quota (the real UI can subscribe to OnEaten / OnCycleStarted instead)
+    void OnGUI()
+    {
+        bool done = EatenThisCycle >= CurrentQuota;
+        var style = new GUIStyle(GUI.skin.label) { fontSize = 28, alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
+        style.normal.textColor = done ? Color.green : (TimeLeft < 3f ? Color.red : Color.white);
+        GUI.Label(new Rect(0f, Screen.height - 60f, Screen.width, 50f),
+            $"Eat {EatenThisCycle:0.#} / {CurrentQuota}   -   {Mathf.Max(0f, TimeLeft):0.0}s   (cycle {CycleCount + 1})   -   Score {Score}", style);
     }
 
     void GameOver()
     {
-        Debug.Log("GAME OVER - Starved!");
+        Debug.Log($"GAME OVER - Starved! (cycle {CycleCount}, ate {EatenThisCycle}/{CurrentQuota}, score {Score})");
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
