@@ -34,6 +34,7 @@ public class FactionManager : MonoBehaviour
     readonly Dictionary<FactionData, List<Entity>> alive = new();
     readonly Dictionary<FactionData, List<int>> history = new(); // population at each tick, for the graph
     readonly Stack<Entity> pool = new(); // consumed entities waiting to be reused
+    readonly Dictionary<FactionData, int> eatenThisTick = new();       // what the player ate since the last tick
     Vector2 areaSize;                    // world size, computed once
     float timer;
     float imbalance; // mean distance of the population ratios to 1, set by Balance()
@@ -70,15 +71,58 @@ public class FactionManager : MonoBehaviour
     public void Consume(Entity e)
     {
         if (e == null || !alive[e.Faction].Remove(e)) return;
+        eatenThisTick[e.Faction] = eatenThisTick.GetValueOrDefault(e.Faction) + 1;
         Consumed?.Invoke(e.Faction);
-        e.gameObject.SetActive(false); // recycled by Spawn(): no Destroy/Instantiate garbage at runtime
+        Recycle(e);
+    }
+
+    // recycled by Spawn(): no Destroy/Instantiate garbage at runtime
+    void Recycle(Entity e)
+    {
+        e.gameObject.SetActive(false);
         pool.Push(e);
+    }
+
+    // For each faction X: if the player ate more than X.ceiling this tick,
+    // every OTHER faction Y loses (number of Y alive * X.rate) entities.
+    // Example: eatenRed > redCeiling -> yellowKilled = yellowAlive * redRate, blueKilled = blueAlive * redRate
+    void ApplyPressure()
+    {
+        // Step 1: decide how many die in each faction, using the populations as they are now
+        var toKill = new Dictionary<FactionData, int>();
+        foreach (var x in factions)
+        {
+            if (x == null || eatenThisTick.GetValueOrDefault(x) <= x.ceiling) continue;
+
+            foreach (var y in factions)
+            {
+                if (y == null || y == x) continue;
+                toKill[y] = toKill.GetValueOrDefault(y) + Mathf.RoundToInt(alive[y].Count * x.rate);
+            }
+        }
+        eatenThisTick.Clear();
+
+        // Step 2: kill them
+        foreach (var (y, kills) in toKill)
+        {
+            var members = alive[y];
+            for (int i = 0; i < kills && members.Count > 0; i++)
+            {
+                int index = UnityEngine.Random.Range(0, members.Count);
+                var victim = members[index];
+                members.RemoveAt(index);
+                Recycle(victim); // not Consumed: the player gets nothing from these
+            }
+            if (logTicks && kills > 0) Debug.Log($"[Tick] {y.name}: {kills} killed by over-eating");
+        }
     }
 
     float Ratio(FactionData f) => (float)alive[f].Count / f.target;
 
     void Balance()
     {
+        ApplyPressure();
+
         float gap = 0f;
         int count = 0;
         foreach (var f in factions)

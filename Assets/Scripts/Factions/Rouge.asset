@@ -24,4 +24,6 @@ MonoBehaviour:
   minimum: 0
   maximum: 720
   speed: 0.05
+  ceiling: 5
+  rate: 0.3
   spawnCenter: {x: 0.8, y: 0.2}

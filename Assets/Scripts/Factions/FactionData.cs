@@ -23,6 +23,12 @@ public class FactionData : ScriptableObject
     [Min(0)] public int spawnRate = 2; // entities spawned each tick, whatever the population
     [FormerlySerializedAs("vitesse")] public float speed = 1f;
 
+    [Header("Over-eating penalty (hits the OTHER factions)")]
+    [Tooltip("If the player eats more than this many of this faction in one tick, the other factions lose entities")]
+    [Min(0)] public int ceiling = 10;
+    [Tooltip("Fraction of each OTHER faction's living entities killed when the ceiling is exceeded (0 = disabled)")]
+    [Range(0f, 1f)] public float rate = 0f;
+
     [Header("Spawn")]
     public Vector2 spawnCenter = new Vector2(0.5f, 0.5f); // 0..1 inside the area
 }
