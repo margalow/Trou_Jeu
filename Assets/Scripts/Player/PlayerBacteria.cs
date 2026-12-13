@@ -48,6 +48,8 @@ public class PlayerBacteria : MonoBehaviour
     public event Action<float, int> OnEaten;
     /// <summary>A new cycle started (cycle number, quota) - for the UI</summary>
     public event Action<int, int> OnCycleStarted;
+    /// <summary>The bacteria starved (final score) - for the UI. Without subscribers the scene is reloaded.</summary>
+    public event Action<int> OnGameOver;
 
     void Awake()
     {
@@ -123,6 +125,12 @@ public class PlayerBacteria : MonoBehaviour
     void GameOver()
     {
         Debug.Log($"GAME OVER - Starved! (cycle {CycleCount}, ate {EatenThisCycle}/{CurrentQuota}, score {Score})");
+        if (OnGameOver != null)
+        {
+            enabled = false; // stop the hunger timer, the UI handles what comes next
+            OnGameOver.Invoke(Score);
+            return;
+        }
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
