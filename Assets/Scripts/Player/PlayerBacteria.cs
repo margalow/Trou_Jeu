@@ -31,6 +31,8 @@ public class PlayerBacteria : MonoBehaviour
     [Tooltip("Reduces the cycle duration (s) at each cycle, 0 = constant")]
     [SerializeField] float intervalDecreasePerCycle = 0f;
     [SerializeField] float minInterval = 3f;
+    [Tooltip("Seconds left in a cycle when the countdown turns red and the camera starts to zoom in")]
+    [SerializeField] float dangerTime = 3f;
 
     CircleCollider2D col;
     SpriteRenderer sprite;
@@ -43,6 +45,8 @@ public class PlayerBacteria : MonoBehaviour
     public float TimeLeft { get; private set; }
     public int CycleCount { get; private set; }
     public int Score { get; private set; } // total points of everything eaten
+    /// <summary>0 = safe, rising to 1 when the cycle ends with the quota not reached</summary>
+    public float DangerLevel => EatenThisCycle >= CurrentQuota ? 0f : 1f - Mathf.Clamp01(TimeLeft / dangerTime);
 
     /// <summary>(eaten, quota) - for the UI</summary>
     public event Action<float, int> OnEaten;
@@ -113,7 +117,7 @@ public class PlayerBacteria : MonoBehaviour
     {
         bool done = EatenThisCycle >= CurrentQuota;
         var style = new GUIStyle(GUI.skin.label) { fontSize = 28, alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
-        style.normal.textColor = done ? Color.green : (TimeLeft < 3f ? Color.red : Color.white);
+        style.normal.textColor = done ? Color.green : (TimeLeft < dangerTime ? Color.red : Color.white);
         GUI.Label(new Rect(0f, Screen.height - 60f, Screen.width, 50f),
             $"Eat {EatenThisCycle:0.#} / {CurrentQuota}   -   {Mathf.Max(0f, TimeLeft):0.0}s   (cycle {CycleCount + 1})   -   Score {Score}", style);
     }
