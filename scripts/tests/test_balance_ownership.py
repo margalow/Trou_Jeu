@@ -1,4 +1,3 @@
-import importlib.util
 import json
 import os
 import tempfile
@@ -6,10 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-spec = importlib.util.spec_from_file_location(
-    "balance_ownership", Path(__file__).parents[1] / "check-balance-ownership.py")
-policy = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(policy)
+from scripts import check_balance_ownership as policy
 
 
 class BalanceOwnershipTests(unittest.TestCase):

@@ -23,6 +23,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - run: python3 scripts/check-balance-ownership.py
+      - run: python3 scripts/check_balance_ownership.py
         env:
           GITHUB_TOKEN: ${{ github.token }}

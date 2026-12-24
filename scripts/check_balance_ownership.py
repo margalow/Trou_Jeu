@@ -13,7 +13,7 @@ CONTEXT = "Balance ownership"
 PROTECTED_PATHS = {
     "Assets/Settings/Balance.meta",
     ".github/workflows/balance-ownership.yml",
-    "scripts/check-balance-ownership.py",
+    "scripts/check_balance_ownership.py",
 }
 LEGACY_FACTIONS = {
     f"Assets/Scripts/Factions/{name}.asset{suffix}"
