@@ -5,16 +5,19 @@ custom BalsamiqSans and Biological UI fonts static. The default and fallback
 fonts remain dynamic to support characters outside the prebuilt UI atlases.
 
 Dynamic fonts can acquire generated glyph tables and atlas textures during
-editor use. Before committing a deliberate change to a dynamic font, use its
-Inspector context menu to clear dynamic data, then save the asset. Review the
-diff to make sure the intended font settings remain. If the font was changed
-only by previewing text, discard that incidental change instead.
+editor use. The project's `DynamicFontSaveProcessor` automatically clears that
+generated data whenever Unity saves a dynamic font asset under `Assets/`.
+Font settings, source font references and GUIDs are preserved; static fonts
+are left untouched. Dynamic fonts regenerate their glyphs when text is rendered.
+No terminal command, menu action or per-person setup is needed: save normally
+in Unity and commit through your usual Git client.
 
 Do not manually combine glyph tables or atlas texture data during a conflict.
 Choose a complete valid font asset, reapply any intended settings in Unity,
-and clear its dynamic data before saving. Preserve the `.meta` GUID so existing
+and save normally. Preserve the `.meta` GUID so existing
 text and materials continue to resolve their references.
 
-Run `python3 scripts/check-conflict-markers.py` before committing. The same check
-runs on pushes and pull requests. Configure it as a required status check in
+The conflict-marker check runs automatically on pushes and pull requests.
+Developers can also run `python3 scripts/check-conflict-markers.py` locally.
+Configure the CI check as a required status check in
 GitHub branch protection if merges must be blocked when it fails.
