@@ -80,3 +80,8 @@ Desktop.ini
 
 dists/debug
 dists/release
+
+
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+/Data/Plugins/lib_burst_generated.*
