@@ -4,19 +4,11 @@ using UnityEngine.InputSystem;
 /// <summary>
 /// The player starts disabled in the scene (entities are already running).
 /// Press any key or click to enable the player and start the game.
-/// In scenes with a UIManager, its Play button owns starting the game instead.
+/// Use only in scenes without a menu; menu scenes start through their Play button.
 /// </summary>
 public class GameStarter : MonoBehaviour
 {
     [SerializeField] GameObject player;
-
-    void Start()
-    {
-        // Menu clicks and keyboard navigation must never activate the player.
-        // Keep the any-input shortcut only for scenes without a menu manager.
-        if (FindAnyObjectByType<UIManager>() != null)
-            enabled = false;
-    }
 
     void Update()
     {
