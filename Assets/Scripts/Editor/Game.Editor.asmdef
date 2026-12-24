@@ -1,0 +1,10 @@
+{
+    "name": "Game.Editor",
+    "references": [
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": true
+}
