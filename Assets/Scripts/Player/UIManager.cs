@@ -26,6 +26,7 @@ public class UIManager : MonoBehaviour
     const string VolumeKey = "Options.MasterVolume";
     const string MutedKey = "Options.Muted";
     GameObject options;
+    GameObject optionsOwner;
     TMP_Text volumeLabel;
     Slider volumeSlider;
     Toggle soundToggle;
@@ -56,6 +57,7 @@ public class UIManager : MonoBehaviour
         ApplyAudioOptions();
         Bind(hud, "Button_Pause", OnPause);
         Bind(pause, "Button_Resume", OnResume);
+        Bind(pause, "Button_Option", OnOptions);
         Bind(pause, "Button_Exit", OnExit);
         Bind(gameOver, "Button_Menu", OnBackToMenu);
 
@@ -101,6 +103,9 @@ public class UIManager : MonoBehaviour
             }
             CreateOptions();
         }
+        optionsOwner = pause.activeSelf ? pause : menuHome;
+        options.transform.SetParent(optionsOwner.transform, false);
+        options.transform.SetAsLastSibling();
         options.SetActive(true);
         RefreshOptions();
         volumeSlider.Select();
@@ -109,7 +114,7 @@ public class UIManager : MonoBehaviour
     void CloseOptions()
     {
         options.SetActive(false);
-        FindDeep(menuHome.transform, "Button_Option").GetComponent<Button>().Select();
+        FindDeep(optionsOwner.transform, "Button_Option").GetComponent<Button>().Select();
     }
 
     void CreateOptions()
