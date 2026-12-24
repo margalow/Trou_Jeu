@@ -1,7 +1,4 @@
 using UnityEngine;
-#if ENABLE_INPUT_SYSTEM
-using UnityEngine.InputSystem;
-#endif
 
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
 public class JellyBlob : MonoBehaviour
@@ -108,23 +105,18 @@ public class JellyBlob : MonoBehaviour
         mr.sharedMaterial = material != null ? material : new Material(Shader.Find("Jelly/Blob"));
         mr.sortingLayerName = "Default";
         mr.sortingOrder = 0;
+
+        // Build immediately, even before the first touch or while paused.
+        Rebuild();
     }
 
     void Update()
     {
-#if ENABLE_INPUT_SYSTEM
-        if (Mouse.current == null) return;
-        Vector2 screen = Mouse.current.position.ReadValue();
-        bool pressed = Mouse.current.leftButton.wasPressedThisFrame;
-#else
-        Vector2 screen = Input.mousePosition;
-        bool pressed = Input.GetMouseButtonDown(0);
-#endif
         var cam = Camera.main;
-        target = cam.ScreenToWorldPoint(new Vector3(screen.x, screen.y, -cam.transform.position.z));
-
-        // Fixed point the blob is drawn around
-        anchor = cam.ViewportToWorldPoint(new Vector3(0.5f, 0.5f, -cam.transform.position.z));
+        target = transform.position;
+        bool pressed = false;
+        if (cam != null && BacteriaMovement.TryReadPointer(out Vector2 screen, out pressed))
+            target = cam.ScreenToWorldPoint(new Vector3(screen.x, screen.y, -cam.transform.position.z));
 
         if (pressed)
             for (int i = 0; i < points; i++) v[i] -= radius * squishImpulse * 60f;

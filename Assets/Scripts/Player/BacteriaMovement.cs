@@ -28,19 +28,41 @@ public class BacteriaMovement : MonoBehaviour
 
     private void Update()
     {
-        if (Mouse.current == null)
-            return;
+        if (mainCamera == null) return;
 
-        target = mainCamera.ScreenToWorldPoint(
-            Mouse.current.position.ReadValue()
-        );
+        if (TryReadPointer(out Vector2 screen, out _))
+            target = mainCamera.ScreenToWorldPoint(
+                new Vector3(screen.x, screen.y, -mainCamera.transform.position.z));
+        else
+            target = body.position;
+    }
+
+    // Touch takes priority, including on devices that also expose a mouse.
+    public static bool TryReadPointer(out Vector2 screen, out bool pressed)
+    {
+        var touch = Touchscreen.current;
+        if (touch != null && touch.primaryTouch.press.isPressed)
+        {
+            screen = touch.primaryTouch.position.ReadValue();
+            pressed = touch.primaryTouch.press.wasPressedThisFrame;
+            return true;
+        }
+
+        // A released touch must stop movement instead of following a stale pointer.
+        if (touch == null && Mouse.current != null)
+        {
+            screen = Mouse.current.position.ReadValue();
+            pressed = Mouse.current.leftButton.wasPressedThisFrame;
+            return true;
+        }
+
+        screen = default;
+        pressed = false;
+        return false;
     }
 
     private void FixedUpdate()
     {
-        if (Time.frameCount % 30 == 0)
-            Debug.Log($"[BactMove] mouse={(Mouse.current != null ? Mouse.current.position.ReadValue().ToString() : "NULL")} target={target} pos={body.position} vel={body.linearVelocity} bodyType={body.bodyType} sim={body.simulated} ts={Time.timeScale} cam={(mainCamera != null ? mainCamera.name : "NULL")}");
-
         // The player stops at the world edge (the direction reflected by Constrain is not used)
         if (world != null)
         {

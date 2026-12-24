@@ -15,7 +15,8 @@ public class GameStarter : MonoBehaviour
         if (player == null || player.activeSelf) return;
 
         bool pressed = (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame)
-                    || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame);
+                    || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+                    || (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.wasPressedThisFrame);
         if (pressed)
             player.SetActive(true);
     }
