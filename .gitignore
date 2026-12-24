@@ -79,3 +79,4 @@ Desktop.ini
 .vscode/
 
 dists/debug
+dists/release

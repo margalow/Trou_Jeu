@@ -104,12 +104,16 @@ public class UIManager : MonoBehaviour
             text.text = BuildLeaderboardText(survivalTime, rank);
     }
 
-    static string BuildLeaderboardText(float time, int rank)
+    static string BuildLeaderboardText(float? time = null, int rank = -1)
     {
         var sb = new System.Text.StringBuilder();
-        sb.AppendLine($"Time: {Leaderboard.FormatTime(time)}");
-        sb.AppendLine();
+        if (time.HasValue)
+        {
+            sb.AppendLine($"Time: {Leaderboard.FormatTime(time.Value)}");
+            sb.AppendLine();
+        }
         var entries = Leaderboard.Load();
+        if (entries.Count == 0) sb.AppendLine("No scores yet");
         for (int i = 0; i < entries.Count; i++)
         {
             string line = $"{i + 1}. {Leaderboard.FormatTime(entries[i].time)}";
@@ -127,6 +131,13 @@ public class UIManager : MonoBehaviour
     /// <summary>Shows only the given canvas, hides the other ones.</summary>
     void Show(GameObject target)
     {
+        if (target == menuHome)
+        {
+            Transform label = FindDeep(menuHome.transform, "Txt_Score");
+            if (label != null && label.TryGetComponent(out TMP_Text text))
+                text.text = BuildLeaderboardText();
+        }
+
         menuHome.SetActive(target == menuHome);
         hud.SetActive(target == hud);
         pause.SetActive(false);
