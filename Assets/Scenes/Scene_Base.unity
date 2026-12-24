@@ -148,6 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb90a53a39819408699d35b271de5fb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::UIManager
+  optionsPrefab: {fileID: 1000, guid: 09e78d8e8ea4459985de432ea314a00d, type: 3}
   menuHome: {fileID: 2036220789}
   hud: {fileID: 438332668}
   pause: {fileID: 2114273630}
