@@ -116,6 +116,7 @@ GameObject:
   - component: {fileID: 961016334944000150}
   - component: {fileID: 8588436341395882933}
   - component: {fileID: 7252426831807599661}
+  - component: {fileID: 4323625636188143158}
   m_Layer: 5
   m_Name: Button_Pause
   m_TagString: Untagged
@@ -171,7 +172,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -570479571884148330, guid: fd54c0289a2cdad46911b5b3763f0cd7, type: 3}
+  m_Sprite: {fileID: -3533248428823894447, guid: 8699a02e5a612d04e975d975035aa156, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -203,8 +204,8 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.75765306, g: 0.4893912, b: 0.8792453, a: 1}
-    m_PressedColor: {r: 0.40552685, g: 0.079935886, b: 0.4113207, a: 1}
+    m_HighlightedColor: {r: 0.81568635, g: 0.38431376, b: 0.9960785, a: 1}
+    m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -225,3 +226,17 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4323625636188143158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7098744326459423030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a086e76edf81534fb0badd191c36aac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::HoverScale
+  hoverScale: 1.1
+  speed: 12

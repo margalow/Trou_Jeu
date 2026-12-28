@@ -102,7 +102,7 @@ GameObject:
   m_Component:
   - component: {fileID: 305743427347129262}
   m_Layer: 0
-  m_Name: Candy_Base
+  m_Name: Food_Base
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

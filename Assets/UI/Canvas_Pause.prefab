@@ -117,7 +117,7 @@ GameObject:
   - component: {fileID: 800758971320487864}
   - component: {fileID: 7306280996366414208}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: Text_Resume
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -256,6 +256,7 @@ GameObject:
   - component: {fileID: 7208740587914562991}
   - component: {fileID: 4382006622607095133}
   - component: {fileID: 6910606027564806711}
+  - component: {fileID: 99871178195913053}
   m_Layer: 5
   m_Name: Button_Option
   m_TagString: Untagged
@@ -341,7 +342,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -366,6 +367,25 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &99871178195913053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5009256634789929483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10494682bebf3984d8444d0cb347b348, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::HoverFloatButton
+  background: {fileID: 4382006622607095133}
+  label: {fileID: 5847912911648956412}
+  hoverButtonColor: {r: 0.81568635, g: 0.3803922, b: 0.9960785, a: 1}
+  hoverTextColor: {r: 0.9960785, g: 0.9960785, b: 0.9960785, a: 1}
+  fadeDuration: 0
+  floatAmplitude: 8
+  floatSpeed: 0.1
 --- !u!1 &6043481602871379972
 GameObject:
   m_ObjectHideFlags: 0
@@ -378,7 +398,7 @@ GameObject:
   - component: {fileID: 5487615791080246548}
   - component: {fileID: 5847912911648956412}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: Text_Option
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -673,6 +693,7 @@ GameObject:
   - component: {fileID: 8444994748106402536}
   - component: {fileID: 767150581632677215}
   - component: {fileID: 5984804235684300701}
+  - component: {fileID: 7159399397527388969}
   m_Layer: 5
   m_Name: Button_Exit
   m_TagString: Untagged
@@ -758,7 +779,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -783,6 +804,25 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7159399397527388969
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8402045884800319251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10494682bebf3984d8444d0cb347b348, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::HoverFloatButton
+  background: {fileID: 767150581632677215}
+  label: {fileID: 1219313192612124101}
+  hoverButtonColor: {r: 0.81568635, g: 0.3803922, b: 0.9960785, a: 1}
+  hoverTextColor: {r: 0.9960785, g: 0.9960785, b: 0.9960785, a: 1}
+  fadeDuration: 0
+  floatAmplitude: 8
+  floatSpeed: 0.1
 --- !u!1 &8577171836263671332
 GameObject:
   m_ObjectHideFlags: 0
@@ -795,7 +835,7 @@ GameObject:
   - component: {fileID: 2752283091169761799}
   - component: {fileID: 1219313192612124101}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: Text_Exit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -934,6 +974,7 @@ GameObject:
   - component: {fileID: 5596440449874287352}
   - component: {fileID: 5243119205618713799}
   - component: {fileID: 8951548051164522851}
+  - component: {fileID: 2282799243555085017}
   m_Layer: 5
   m_Name: Button_Resume
   m_TagString: Untagged
@@ -1019,7 +1060,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -1044,6 +1085,25 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2282799243555085017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8842389155110950906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10494682bebf3984d8444d0cb347b348, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::HoverFloatButton
+  background: {fileID: 5243119205618713799}
+  label: {fileID: 7306280996366414208}
+  hoverButtonColor: {r: 0.81568635, g: 0.3803922, b: 0.9960785, a: 1}
+  hoverTextColor: {r: 0.9960785, g: 0.9960785, b: 0.9960785, a: 1}
+  fadeDuration: 0
+  floatAmplitude: 8
+  floatSpeed: 0.1
 --- !u!1001 &2528503939385961378
 PrefabInstance:
   m_ObjectHideFlags: 0
