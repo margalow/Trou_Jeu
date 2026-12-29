@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public class FactionManager : MonoBehaviour
 {
@@ -10,10 +9,7 @@ public class FactionManager : MonoBehaviour
     [SerializeField] World world;
 
     [Header("Balance")]
-    [FormerlySerializedAs("intervalle")]
-    [SerializeField] float interval = 1f;
-    [Min(0f)]
-    [SerializeField] float birthDistance = 0.02f; // a newborn appears between half this and this distance from its parent, as a fraction of the area
+    [SerializeField] FactionBalanceSettings balance;
 
     [Header("Effect")]
     [SerializeField] GameObject deathFx;         // prefab played at the center of each eaten entity (Assets/FX/FX_Death)
@@ -25,11 +21,6 @@ public class FactionManager : MonoBehaviour
 
     [Header("Debug")]
     [SerializeField] bool logTicks = true;       // log population, spawns and removals of each faction at every tick
-
-    [Header("Spawn")]
-    [SerializeField] float spread = 0.3f;        // std deviation around the faction center, fraction of the area, when balanced
-    [Min(0f)]
-    [SerializeField] float concentration = 4f;   // how fast the spawn tightens as populations drift apart
 
     // The player code subscribes here to apply the effects
     public event Action<FactionData> Consumed;
@@ -44,6 +35,12 @@ public class FactionManager : MonoBehaviour
 
     void Awake()
     {
+        if (balance == null)
+        {
+            Debug.LogError("FactionManager requires a balance settings asset.", this);
+            enabled = false;
+            return;
+        }
         // Fallback so existing scenes keep working without manual setup
         if (world == null) world = GetComponent<World>();
         if (world == null) world = gameObject.AddComponent<RectWorld>();
@@ -68,8 +65,8 @@ public class FactionManager : MonoBehaviour
     void Update()
     {
         timer += Time.deltaTime;
-        if (timer < interval) return;
-        timer -= interval;
+        if (timer < balance.interval) return;
+        timer -= balance.interval;
         Balance();
     }
 
@@ -201,7 +198,7 @@ public class FactionManager : MonoBehaviour
 
     Vector2 SpawnPosition(FactionData f, Vector2? givenAnchor)
     {
-        float s = spread / (1f + concentration * imbalance); // initial population only
+        float s = balance.spread / (1f + balance.concentration * imbalance); // initial population only
         var members = alive[f];
 
         // Without a given anchor, pick a random living member (initial population).
@@ -220,7 +217,7 @@ public class FactionManager : MonoBehaviour
         if (givenAnchor.HasValue)
         {
             // Newborn: right next to its parent, never far from it
-            float distance = UnityEngine.Random.Range(0.5f, 1f) * birthDistance * Mathf.Abs(size.x);
+            float distance = UnityEngine.Random.Range(0.5f, 1f) * balance.birthDistance * Mathf.Abs(size.x);
             point = anchor;
             // Retry other directions if the point falls outside, otherwise clamping would stack it on the parent at an edge/corner
             for (int attempt = 0; attempt < 8; attempt++)

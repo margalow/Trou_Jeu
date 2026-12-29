@@ -7,6 +7,7 @@ public class FactionManagerTests
     private GameObject go;
     private GameObject prefabGo;
     private FactionData faction;
+    private FactionBalanceSettings balance;
     private FactionManager manager;
 
     [SetUp]
@@ -16,16 +17,18 @@ public class FactionManagerTests
 
         faction = ScriptableObject.CreateInstance<FactionData>();
         faction.startPopulation = 3;
+        balance = ScriptableObject.CreateInstance<FactionBalanceSettings>();
 
         go = new GameObject("Manager");
         go.AddComponent<RectWorld>(); // Awake of the manager picks it up
         manager = go.AddComponent<FactionManager>();
+        Set("balance", balance);
         Set("prefab", prefabGo.GetComponent<Entity>());
         Set("factions", new[] { faction });
         Set("logTicks", false);
 
-        // Awake() and Start() do not run in edit mode: call them by hand (Awake creates the particles and the audio source)
-        if (go.GetComponent<ParticleSystem>() == null) Call("Awake");
+        // Awake() and Start() do not run in edit mode: call them by hand.
+        Call("Awake");
         Call("Start");
     }
 
@@ -35,6 +38,7 @@ public class FactionManagerTests
         Object.DestroyImmediate(go);
         Object.DestroyImmediate(prefabGo);
         Object.DestroyImmediate(faction);
+        Object.DestroyImmediate(balance);
     }
 
     private void Set(string field, object value) =>
@@ -56,6 +60,19 @@ public class FactionManagerTests
     public void Start_SpawnsTheStartPopulation()
     {
         Assert.AreEqual(3, ActiveCount(Entities()));
+    }
+
+    [Test]
+    public void Update_ReadsTheIntervalFromTheSharedSettings()
+    {
+        Set("timer", 10f);
+        Call("Update");
+        Assert.AreEqual(3, ActiveCount(Entities()), "The configured 15-second interval has not elapsed.");
+
+        balance.interval = 5f;
+        Call("Update");
+        Assert.AreEqual(3 + faction.spawnRate, ActiveCount(Entities()),
+            "Editing the shared settings should affect the next tick without copying values to the scene.");
     }
 
     [Test]
