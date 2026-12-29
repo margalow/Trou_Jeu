@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4028141063511216056}
   - component: {fileID: 3044490796506273698}
   - component: {fileID: 4536239541476233341}
+  - component: {fileID: 6437694858362826131}
   m_Layer: 0
   m_Name: BacteriaArt
   m_TagString: Untagged
@@ -108,6 +109,7 @@ MonoBehaviour:
   points: 60
   radius: 0.5
   outlineWidth: 0.07
+  growSmoothing: 10
   drift: 0.041
   pullAmount: 0.4
   maxPullDistance: 4
@@ -119,6 +121,22 @@ MonoBehaviour:
   followDamping: 7
   stretchAmount: 0.5
   squishImpulse: 0.05
+--- !u!114 &6437694858362826131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 90333616322498859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1cf08194c8035d1fb0663c39215dc54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Stomach
+  sprite: {fileID: -2413806693520163455, guid: d579d717bb824d4f5b5dd65519b8112a, type: 3}
+  capacity: 5
+  size: 0.12
+  distance: 0.21
 --- !u!1 &7873734530723023938
 GameObject:
   m_ObjectHideFlags: 0
