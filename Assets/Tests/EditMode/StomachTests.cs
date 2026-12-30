@@ -1,14 +1,14 @@
 using System.Reflection;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class StomachTests
 {
     private GameObject managerGo;
     private GameObject bodyGo;
     private FactionData faction;
-    private Texture2D texture;
-    private Sprite sprite;
 
     [TearDown]
     public void TearDown()
@@ -16,8 +16,6 @@ public class StomachTests
         Object.DestroyImmediate(bodyGo);
         Object.DestroyImmediate(managerGo);
         Object.DestroyImmediate(faction);
-        Object.DestroyImmediate(sprite);
-        Object.DestroyImmediate(texture);
     }
 
     private static void Call(object target, string method, params object[] args) =>
@@ -28,22 +26,29 @@ public class StomachTests
     {
         managerGo = new GameObject("Manager", typeof(FactionManager));
         faction = ScriptableObject.CreateInstance<FactionData>();
-        texture = new Texture2D(4, 4);
-        sprite = Sprite.Create(texture, new Rect(0, 0, 4, 4), Vector2.one / 2f, 4f);
+        faction.color = Color.green;
+        var mealPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Food/Food_Base.prefab");
 
         bodyGo = new GameObject("Body", typeof(JellyBlob));
         var blob = bodyGo.GetComponent<JellyBlob>();
         blob.radius = 0.5f;
         var stomach = bodyGo.AddComponent<Stomach>();
-        typeof(Stomach).GetField("sprite", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(stomach, sprite);
+        typeof(Stomach).GetField("mealPrefab", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(stomach, mealPrefab);
 
         // Start() does not run in edit mode: call it by hand
         Call(blob, "Start");
         Call(stomach, "Start");
         for (int i = 0; i < 6; i++) Call(stomach, "OnConsume", faction); // one more than the capacity
 
-        var balls = bodyGo.GetComponentsInChildren<SpriteRenderer>();
-        Assert.AreEqual(5, balls.Length);
+        var meals = bodyGo.GetComponentsInChildren<SortingGroup>();
+        Assert.AreEqual(5, meals.Length);
+        var balls = new SpriteRenderer[meals.Length]; // the outlines give the size of the balls
+        for (int i = 0; i < meals.Length; i++)
+        {
+            balls[i] = meals[i].transform.Find("Outline").GetComponent<SpriteRenderer>();
+            Assert.AreEqual(Color.white, balls[i].color);
+            Assert.AreEqual(faction.color, meals[i].transform.Find("Color").GetComponent<SpriteRenderer>().color);
+        }
         var acceleration = typeof(JellyBlob).GetProperty("Acceleration");
         float travelled = 0f;
         for (int frame = 0; frame < 300; frame++)

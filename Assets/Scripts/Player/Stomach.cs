@@ -1,17 +1,19 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 /// <summary>Shows the last eaten entities as balls that roll around inside the player's body.</summary>
 [RequireComponent(typeof(JellyBlob))]
 public class Stomach : MonoBehaviour
 {
-    [SerializeField] Sprite sprite;
+    [SerializeField] GameObject mealPrefab; // Food_Base: children "Outline" and "Color" (tinted)
     [SerializeField, Min(1)] int capacity = 5;
     [SerializeField] float size = 0.12f; // diameter of the smallest ball
     [SerializeField] float distance = 0.21f; // from the body center, when the ball appears
 
     class Ball
     {
-        public SpriteRenderer renderer;
+        public GameObject meal;
+        public SpriteRenderer fill; // takes the faction color
         public Vector2 pos, vel; // world units, relative to the body center
         public float radius;     // world units
     }
@@ -19,23 +21,26 @@ public class Stomach : MonoBehaviour
     Ball[] balls;
     int next; // oldest ball, replaced by the next meal
     float time;
+    float mealWidth; // diameter of the prefab at scale 1
     JellyBlob blob;
     FactionManager factionManager;
 
     void Start()
     {
         blob = GetComponent<JellyBlob>();
+        var outline = mealPrefab.transform.Find("Outline").GetComponent<SpriteRenderer>();
+        mealWidth = outline.sprite.bounds.size.x * outline.transform.localScale.x;
         balls = new Ball[capacity];
         for (int i = 0; i < capacity; i++)
         {
-            var renderer = new GameObject("Meal").AddComponent<SpriteRenderer>();
-            renderer.transform.SetParent(transform, false);
-            renderer.sprite = sprite;
-            renderer.sortingOrder = 2; // above the body (0)
-            renderer.enabled = false;  // hidden until the first meal
+            var meal = Instantiate(mealPrefab, transform);
+            meal.AddComponent<SortingGroup>().sortingOrder = 2; // above the body (0), one ball at a time
+            var fill = meal.transform.Find("Color").GetComponent<SpriteRenderer>();
+            fill.sortingOrder = 1; // above the outline
+            meal.SetActive(false); // hidden until the first meal
 
             float angle = i * Mathf.PI * 2f / capacity;
-            balls[i] = new Ball { renderer = renderer, pos = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * distance };
+            balls[i] = new Ball { meal = meal, fill = fill, pos = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * distance };
         }
 
         factionManager = FindAnyObjectByType<FactionManager>();
@@ -45,10 +50,10 @@ public class Stomach : MonoBehaviour
     void OnConsume(FactionData faction)
     {
         var ball = balls[next];
-        ball.renderer.color = faction.color;
+        ball.fill.color = faction.color;
         float diameter = size * Random.Range(1f, 2f);
-        ball.renderer.transform.localScale = Vector3.one * (diameter / sprite.bounds.size.x);
-        ball.renderer.enabled = true;
+        ball.meal.transform.localScale = Vector3.one * (diameter / mealWidth);
+        ball.meal.SetActive(true);
         next = (next + 1) % balls.Length;
     }
 
@@ -62,7 +67,7 @@ public class Stomach : MonoBehaviour
     void Simulate(float dt)
     {
         foreach (var ball in balls)
-            ball.radius = ball.renderer.transform.lossyScale.x * sprite.bounds.extents.x; // the body grows
+            ball.radius = ball.meal.transform.lossyScale.x * mealWidth / 2f; // the body grows
 
         const int sub = 3;
         for (int s = 0; s < sub; s++) Step(dt / sub);
@@ -70,7 +75,7 @@ public class Stomach : MonoBehaviour
         foreach (var ball in balls)
         {
             Vector2 p = blob.Center + ball.pos;
-            ball.renderer.transform.position = new Vector3(p.x, p.y, transform.position.z);
+            ball.meal.transform.position = new Vector3(p.x, p.y, transform.position.z);
         }
     }
 
@@ -93,11 +98,11 @@ public class Stomach : MonoBehaviour
 
         for (int i = 0; i < balls.Length; i++)
             for (int j = i + 1; j < balls.Length; j++)
-                if (balls[i].renderer.enabled && balls[j].renderer.enabled)
+                if (balls[i].meal.activeSelf && balls[j].meal.activeSelf)
                     Collide(balls[i], balls[j]);
 
         foreach (var ball in balls)
-            if (ball.renderer.enabled) KeepInside(ball);
+            if (ball.meal.activeSelf) KeepInside(ball);
     }
 
     static void Collide(Ball a, Ball b)

@@ -133,7 +133,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1cf08194c8035d1fb0663c39215dc54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Stomach
-  sprite: {fileID: -2413806693520163455, guid: d579d717bb824d4f5b5dd65519b8112a, type: 3}
+  mealPrefab: {fileID: 4470710843852467864, guid: 0b242f6bd79181b46a42251913099639, type: 3}
   capacity: 5
   size: 0.12
   distance: 0.21
