@@ -40,6 +40,34 @@ public class JellyBlob : MonoBehaviour
         targetRadius = Mathf.Max(0.1f, targetRadius + amount);
     }
 
+    /// <summary>World position the body is drawn around.</summary>
+    public Vector2 Center { get; private set; }
+    /// <summary>Acceleration of the simulated body during the last frame.</summary>
+    public Vector2 Acceleration { get; private set; }
+
+    /// <summary>Distance from the center to the skin, and outward speed of the skin, at an angle in radians.</summary>
+    public (float radius, float speed) SkinAt(float angle)
+    {
+        var (i, j, f) = SkinPoints(angle);
+        return (Mathf.Lerp(r[i], r[j], f), Mathf.Lerp(v[i], v[j], f));
+    }
+
+    /// <summary>Pushes the skin outward at an angle in radians.</summary>
+    public void PushSkin(float angle, float speed)
+    {
+        var (i, j, _) = SkinPoints(angle);
+        v[i] += speed;
+        v[j] += speed;
+    }
+
+    // The two skin points around an angle, and how far the angle is between them (0..1)
+    (int, int, float) SkinPoints(float angle)
+    {
+        float u = Mathf.Repeat(angle / (Mathf.PI * 2f), 1f) * points;
+        int i = (int)u;
+        return (i % points, (i + 1) % points, u - i);
+    }
+
     struct Lobe { public float a, s, w, k, ph; }
     Lobe[] lobes;
 
@@ -128,8 +156,10 @@ public class JellyBlob : MonoBehaviour
         // Ease the radius toward its target so growth looks smooth
         radius = Mathf.Lerp(radius, targetRadius, 1f - Mathf.Exp(-growSmoothing * dt));
 
+        Vector2 oldVel = vel;
         const int sub = 3;
         for (int s = 0; s < sub; s++) Step(dt / sub);
+        Acceleration = (vel - oldVel) / dt;
 
         Rebuild();
     }
@@ -199,6 +229,8 @@ public class JellyBlob : MonoBehaviour
         Vector2 body = transform.position;
         Vector2 offset = Vector2.ClampMagnitude((pos - body) * drift, radius * 0.8f);
         Vector3 center = new Vector3(body.x + offset.x, body.y + offset.y, 0);
+
+        Center = center;
 
         verts[0] = transform.InverseTransformPoint(center);
         for (int i = 0; i < N; i++)
